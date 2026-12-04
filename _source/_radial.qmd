@@ -1,0 +1,31 @@
+::: {.atlas-figure-controls}
+
+```{ojs}
+//| echo: false
+viewof sectorKey = Inputs.radio(["theme","language_group"],{label:locale==="ja"?"扇形の分類":"Sector by",value:"theme",format:v=>v==="theme"?(locale==="ja"?"テーマ":"Theme"):(locale==="ja"?"対象言語":"Language")})
+```
+
+```{ojs}
+//| echo: false
+viewof projection = Inputs.radio(["Flat","Year elevation"],{label:locale==="ja"?"表示":"View",value:"Flat",format:v=>locale==="ja"?(v==="Flat"?"平面":"年次・高さ"):v})
+```
+
+```{ojs}
+//| echo: false
+viewof featureFocus = Inputs.select(["All themes","Surprisal","Orthography","Zero anaphora","Lexical familiarity","Learner behavior","Other research"],{label:locale==="ja"?"候補特徴量":"Candidate feature",value:"All themes",format:v=>locale==="ja"?({"All themes":"全テーマ","Surprisal":"サプライザル","Orthography":"表記","Zero anaphora":"ゼロ照応","Lexical familiarity":"語彙親密度","Learner behavior":"学習者の読解行動","Other research":"その他の関連研究"}[v]):v})
+```
+
+```{ojs}
+//| echo: false
+viewof bandFilter = Inputs.checkbox(atlas.bands,{label:locale==="ja"?"関連性":"Relevance",value:atlas.bands,format:v=>atlas.T(v,locale)})
+```
+
+:::
+
+```{ojs}
+//| echo: false
+//| output: false
+featureExamples = Object.fromEntries(["All themes","Surprisal","Orthography","Zero anaphora","Lexical familiarity","Learner behavior","Other research"].map(k=>[k,k==="All themes"?null:data.filter(r=>r.candidate_labels.includes(k)).map(r=>r.publication_id)]))
+```
+
+@@FIG_RADIAL@@

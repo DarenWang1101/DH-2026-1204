@@ -1,0 +1,14 @@
+{
+  "en": {
+    "history": "Systematic feature selection is documented earlier in English and Chinese in this collection, not necessarily in the field as a whole [@P089; @P107; @P010; @P027; @Park2024Gatherplot].",
+    "features": "Selected studies motivate expanding the Japanese candidate feature space; their counts are not directly comparable [@P029; @P027].",
+    "radial": "Surprisal, orthography, zero anaphora and lexical properties warrant further operationalization and validation [@P061; @P097; @S02; @P053].",
+    "evidence": "Native gaze may inform learner ARA, but cross-reader cognitive validity needs separate evaluation [@P113; @P114; @P021]."
+  },
+  "ja": {
+    "history": "収録文献上では英語・中国語で体系的特徴量選択が比較的早く確認される [@P089; @P107; @P010; @P027; @Park2024Gatherplot]。",
+    "features": "報告値の比較から日本語の候補特徴量空間の拡充が課題となるが、研究間の数値は単純比較できない [@P029; @P027]。",
+    "radial": "サプライザル・表記・ゼロ照応・語彙特性の操作化と妥当性の検討が必要である [@P061; @P097; @S02; @P053]。",
+    "evidence": "母語話者の視線は学習者向けARAに活用できる可能性があるが、読者別の認知的妥当性の検証が必要である [@P113; @P114; @P021]。"
+  }
+}

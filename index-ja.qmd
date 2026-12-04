@@ -1,0 +1,517 @@
+---
+title: "対象者母語別の日本語リーダビリティ計算"
+subtitle: "言語別のリーダビリティ評価から認知的根拠に基づく母語別モデルへ"
+lang: ja
+author: "王　簫影"
+date: "2026-12-04"
+date-format: "YYYY-MM-DD"
+bibliography: references.bib
+nocite: |
+  @WangHodoscek2026
+csl: atlas-author-date-ja.csl
+link-citations: true
+reference-section-title: 参考文献
+toc-title: "目次"
+format:
+  html:
+    theme: [lumen, atlas.scss]
+    toc: true
+    toc-location: right
+    number-sections: false
+    number-depth: 2
+    embed-resources: true
+    include-after-body: global-controls.html
+    fig-responsive: true
+    code-fold: true
+---
+
+## はじめに
+
+リーダビリティ研究の出発点は、「この文章はどの程度読みにくいのか」という問いである。自動リーダビリティ評価（Automatic Readability Assessment: ARA）は、文章から抽出可能な言語的特徴量を用いて、その難易度を計算によって推定する試みである。日本語教育においては、学習段階に適した教材の選定や作成などへの応用が期待される。しかし、文章そのものに一つの難易度を与えるだけでは、読者の習熟度や語彙知識、文字体系に関する経験の差を十分に捉えられない可能性がある [@P001; @P112; @P113]。
+
+そこで、研究対象を日本語学習者に絞り、「この文章は日本語学習者にとってどの程度読みにくいのか」という第二の問いを設定する。同じ文章であっても、読者の日本語能力によって未知語の割合や文法構造の処理に必要な負荷が異なりうる。学習者向けの評価では、文章の特徴に加えて、どのような読者を対象として難易度を推定するのかを明確にすることが重要である。必ずしも個人単位の推定を意味するのではなく、対象読者集団を明示した評価も含まれる。
+
+さらに、「この文章は異なる言語的背景を持つ学習者にとってどの程度読みにくいのか」という第三の問いに進む。漢字・ひらがな・カタカナを併用する日本語では、学習者が既に有する文字体系に関する知識が読解に関与する可能性がある。米国および中国の日本語学習者を対象に母語の表記体系と単語認識の関係を検討した研究 [@P097] は、この問題を考える上での一つの出発点となる。ただし、漢字圏・非漢字圏という区分と、実際の漢字知識、日本語能力、母語は区別して扱う必要がある。
+
+例えば「明日は大学で研究発表を行う。」という文章は、どの読者にとっても同一の文字列である。一方、「研究」「発表」などの語の認識、文法関係の把握、文脈の統合に必要な処理は、読者の言語的背景によって異なりうる。この例から、文章の難易度を読者と文章の関係として捉えるという研究上の問いを設定する。
+
+## 研究目的と理論的枠組み
+
+本研究の目的は、**認知的根拠に基づく対象者母語別の日本語リーダビリティモデルを構築すること**である。具体的には、文章から計算可能な特徴量が読解の難しさをどの程度説明するのか、その効果が読者の母語・言語的背景によってどのように変化するのか、そして実際の読解行動との関係からその妥当性をどのように検証できるのかを明らかにする。従来の言語別評価を基準として活用しながら、読者特性と認知的根拠を導入することを目指す。
+
+この研究目的は、以下の四つの問いによって段階的に具体化できる。
+
+| 研究範囲 | 問い |
+|---|---|
+| 従来のARA | この文章はどの程度読みにくいのか？ |
+| 学習者向けARA | 学習者にとってどの程度読みにくいのか？ |
+| 母語別ARA | 言語的背景によって読みにくさはどう異なるのか？ |
+| 認知的根拠に基づく母語別ARA | なぜ同じ文章が異なる読者に異なる処理負荷をもたらすのか。その差をどう予測できるのか？ |
+
+前三者は主として難易度の推定対象を具体化する問いである。第四の問いは、推定結果が実際の読解処理とどのような関係を持つのかという検証の要件を加える。学習者特性を用いた評価や視線情報を統合したモデルは、この方向性の一部を既に検討している [@P112; @P113; @P114]。四段階は研究の問いを段階的に具体化する概念的枠組みとして整理する。
+
+<svg class="research-space staircase-space" viewBox="0 0 1100 600" role="img" aria-label="Conceptual research space" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#222" stroke-width="2"><path d="M190 460H1040l-12 -7m12 7l-12 7 M190 460V50l-7 12m7 -12l7 12 M190 460L65 535l15 -1m-15 1l9 -12"/></g><path d="M190 460H300V365H480V270H660V175H840V80H1020" fill="none" stroke="#222" stroke-width="2.5" stroke-dasharray="7 6"/><g><rect x="291" y="356" width="18" height="18" fill="#fff" stroke="#222" stroke-width="2"/><text x="318" y="348" font-size="23" font-weight="500" fill="#222">従来のARA</text></g><g><rect x="471" y="261" width="18" height="18" fill="#fff" stroke="#222" stroke-width="2"/><text x="498" y="253" font-size="23" font-weight="500" fill="#222">学習者向けARA</text></g><g><rect x="651" y="166" width="18" height="18" fill="#fff" stroke="#222" stroke-width="2"/><text x="678" y="158" font-size="23" font-weight="500" fill="#222">母語別ARA</text></g><g><rect x="831" y="71" width="18" height="18" fill="#222" stroke="#222" stroke-width="2"/><text x="858" y="63" font-size="23" font-weight="700" fill="#222">本研究</text></g><g fill="#222" font-size="24" font-weight="600"><text x="1025" y="494" text-anchor="end">読者特性</text><text x="1025" y="520" text-anchor="end" font-size="19" font-weight="400">誰にとって？</text><text transform="translate(125 250) rotate(-90)" text-anchor="middle">認知的根拠</text><text transform="translate(98 250) rotate(-90)" text-anchor="middle" font-size="19" font-weight="400">何によって検証するのか？</text><text x="65" y="565">特徴量空間</text><text x="65" y="589" font-size="19" font-weight="400">何を測れるのか？</text></g></svg>
+
+### 研究を位置づける三つの観点
+
+上の概念図では、問いの具体化を三つの独立した分析軸に対応させている。第一の「特徴量空間」は何を測定できるかという観点であり、表層的特徴、語彙知識、統語構造、談話関係、心理言語学的特徴量などを含む。重要なのは特徴量数を増やすこと自体ではなく、再現可能な方法で抽出し、その寄与を検証することである。第二の「読者特性」は誰にとっての難易度を推定するのかという観点であり、母語話者と学習者、習熟度、母語に関連する知識を区別する。第三の「認知的根拠」は難易度推定の解釈を何によって裏付けるのかという観点であり、外部付与された難易度、主観評価、理解度、オンライン読解行動などが該当する。三軸は独立して発展しうるため、階段状の配置は本研究の方向性を表す概念図として読む。
+
+## 先行研究の整理
+
+以下では、これら三つの観点から英語・中国語・日本語のARAを比較する。歴史的分布から特徴量空間に関する課題を導き、候補特徴量の比較と中核・周辺研究の分析によって新たな特徴量の候補を整理する。さらに、読者区分と難易度指標の関係から、読者特性と認知的妥当性の検証に関する課題を検討する。これらの分析を最後に示す研究計画へと接続する。
+
+```{ojs}
+//| echo: false
+//| output: false
+locale = "ja"
+```
+```{ojs}
+//| echo: false
+//| output: false
+data = FileAttachment("references.json").json()
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+atlas = {
+
+/* The MIT License (MIT)
+Copyright (c) 2015 Deok Gun Park
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+Source: https://github.com/intuinno/gatherplot/blob/master/app/scripts/directives/gatherplot.js
+Blob: 2a724b53da1f46896afb5c2f7875d9e4d30a7ed1
+Original pure packing and centering functions retained below; standalone SVG adapter is new. */
+var getNumOfElementInLongAndShortEdgeUsingAspectRatioKeeping = function(longEdge, shortEdge, number) {
+    var numElementInShortEdge = 0, numElementInLongEdge, sizeNode, lengthCandidate;
+    do {
+        numElementInShortEdge++;
+        sizeNode = shortEdge / numElementInShortEdge;
+        lengthCandidate = sizeNode * number / numElementInShortEdge;
+    } while (lengthCandidate > longEdge);
+    numElementInLongEdge = Math.ceil(number / numElementInShortEdge);
+    return {numElementInShortEdge: numElementInShortEdge,numElementInLongEdge: numElementInLongEdge};
+};
+var calculateOffsetForCenterPosition = function(nodeLengthInLongEdge, nodeLengthInShortEdge, numElementInLongEdge, numElementInShortEdge) {
+    var offsetInShortEdgeForCenterPosition;
+    var offsetInLongEdgeForCenterPosition;
+    offsetInShortEdgeForCenterPosition = numElementInShortEdge * nodeLengthInShortEdge / 2;
+    offsetInLongEdgeForCenterPosition = numElementInLongEdge * nodeLengthInLongEdge / 2;
+    return {offsetInShortEdge: offsetInShortEdgeForCenterPosition,offsetInLongEdge: offsetInLongEdgeForCenterPosition};
+};
+function pack(n,w,h,size){if(!n)return [];let horizontal=w>=h,long=horizontal?w:h,short=horizontal?h:w;let k=getNumOfElementInLongAndShortEdgeUsingAspectRatioKeeping(long,short,n);let step=Math.min(size,long/k.numElementInLongEdge,short/k.numElementInShortEdge);let o=calculateOffsetForCenterPosition(step,step,k.numElementInLongEdge,k.numElementInShortEdge);return Array.from({length:n},(_,i)=>{let a=Math.floor(i/k.numElementInShortEdge)*step-o.offsetInLongEdge+step/2,b=i%k.numElementInShortEdge*step-o.offsetInShortEdge+step/2;return {x:horizontal?a:b,y:horizontal?b:a,step}})}
+const ns='http://www.w3.org/2000/svg';
+const langs=['English','Chinese','Japanese','Multilingual / other','Target not established'];
+const bands=['Core','Bridge','Edge','Context'];
+const themes=['Models & features','Lexical knowledge','Syntax & discourse','Readers & transfer','Processing & validation','Data & tools'];
+const stages=['Formula / corpus','Feature enumeration','Feature selection','Neural / hybrid','Reader-specific ARA','Human judgments / evaluation','Behavioral integration','Behavioral validation','Reading behavior / resources','Bilingual / transfer','Learner lexical modeling / support','Supporting / review'];
+const colors=['#426d9c','#ab6740','#47857a','#8b719c','#888'];
+const tr={'English':'英語','Chinese':'中国語','Japanese':'日本語','Multilingual / other':'多言語・その他','Unknown language':'言語未確認','Target not established':'対象言語未確定','Reader not specified':'読者情報なし','Evidence not specified':'根拠情報なし','Core':'中核','Bridge':'近接','Edge':'周辺','Context':'背景','Models & features':'モデル・特徴量','Lexical knowledge':'語彙知識','Syntax & discourse':'統語・談話','Readers & transfer':'読者・言語間転移','Processing & validation':'認知処理・検証','Data & tools':'データ・ツール','Formula / corpus':'公式・コーパス','Feature enumeration':'特徴量列挙','Feature selection':'特徴量選択','Neural / hybrid':'ニューラル・融合','Reader-specific ARA':'読者別ARA','Behavioral integration':'行動データ統合','Behavioral validation':'行動指標による検証','Human judgments / evaluation':'主観評価','Reading behavior / resources':'読解行動・資源','Learner lexical modeling / support':'学習者語彙モデル','Bilingual / transfer':'バイリンガル・転移','Supporting / review':'関連研究・レビュー','Unknown':'不明','Multiple':'複数'};
+Object.assign(tr,{'L1':'母語話者','L2':'第二言語学習者','Behavioral':'行動指標','Externally assigned':'外部付与','Self-rated':'自己評価','Human judgment':'人による評価','External corpus labels; auxiliary eye movements':'外部ラベル・補助視線','Adults with intellectual disabilities':'知的障害のある成人','Before 2000':'2000年以前','L1 + L2':'母語・第二言語','Other':'その他','Mixed / auxiliary gaze':'複合・補助視線'});
+function T(s,loc){return loc==='ja'?(tr[s]||s):s}
+function node(tag,attrs={},str){let e=document.createElementNS(ns,tag);for(let [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(str!=null)e.textContent=str;return e}
+function add(p,tag,attrs={},str){let e=node(tag,attrs,str);p.append(e);return e}
+function svg(w,h,label){return node('svg',{viewBox:`0 0 ${w} ${h}`,width:w,role:'group','aria-label':label,class:'atlas-plot'})}
+function text(p,x,y,s,extra={}){return add(p,'text',{x,y,'font-size':11,fill:'#333',...extra},s)}
+function hue(r,p){return p==='Color'?colors[Math.max(0,langs.indexOf(r.plot_language||r.language_group))]:['#242424','#777777','#b0b0b0','#555555','#dddddd'][Math.max(0,langs.indexOf(r.plot_language||r.language_group))]}
+function highlight(id,on){for(let e of document.querySelectorAll('[data-atlas-id]'))if(e.dataset.atlasId===id)e.classList.toggle('atlas-hover',on)}
+function openDetail(r,loc){let d=document.createElement('dialog');d.className='atlas-dialog';let close=document.createElement('button');close.textContent=loc==='ja'?'閉じる':'Close';close.onclick=()=>d.close();d.append(close);for(let [tag,s] of [['h3',r.title],['p',`${r.authors} · ${r.year} · ${r.publication_id}`],['p',`${T(r.language_group,loc)} · ${T(r.relevance_band,loc)} · ${T(r.theme,loc)}`],['p',(r.candidate_labels||[]).join(' / ')],['p',r.audit_status],['p',r.audit_summary],['p',r.relevance_basis]]){let e=document.createElement(tag);e.textContent=s;d.append(e)}let cite=document.createElement('p');let k=document.createElement('code');k.textContent='@'+r.publication_id;cite.append(loc==='ja'?'引用キー：':'Quarto citation key: ',k);d.append(cite);for(let [label,url] of [['Publication',r.source_url],['Audit source',r.audit_url]])if(/^https?:\/\//.test(url||'')){let a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener';d.append(a,document.createElement('br'))}document.body.append(d);d.addEventListener('close',()=>d.remove());d.showModal()}
+function mark(g,r,x,y,w,h,opt,shape='square'){let a=add(g,'g',{'data-atlas-id':r.publication_id,tabindex:0,role:'button','aria-label':r.title,opacity:opt.selected.length&&!opt.selected.includes(r.publication_id) ? 0.22 : 1,class:'atlas-mark'});let color=hue(r,opt.palette);let attrs={fill:color,stroke:opt.palette==='Color'?color:'#444','stroke-width':0.65};if(shape==='circle')add(a,'circle',{cx:x,cy:y,r:w/2,...attrs});else add(a,'rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:0.4,...attrs});add(a,'title',{},`${r.year} · ${r.authors} — ${r.title}\n${r.audit_status}`);a.onmouseenter=()=>highlight(r.publication_id,true);a.onmouseleave=()=>highlight(r.publication_id,false);a.onclick=e=>{if(e.shiftKey||e.metaKey||e.ctrlKey){e.preventDefault();e.stopPropagation();opt.set(opt.selected.includes(r.publication_id)?opt.selected.filter(x=>x!==r.publication_id):[...opt.selected,r.publication_id])}else openDetail(r,opt.locale)};a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();a.onclick(e)}};a.dataset.x=x;a.dataset.y=y;return a}
+function brush(s,opt){let start=null,rect=null;function xy(e){let p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(s.getScreenCTM().inverse())}s.addEventListener('pointerdown',e=>{if(!e.shiftKey||e.target.closest('[data-atlas-id]'))return;start=xy(e);rect=add(s,'rect',{x:start.x,y:start.y,width:0,height:0,fill:'#aaa','fill-opacity':.2,stroke:'#777','pointer-events':'none'});s.setPointerCapture(e.pointerId);e.preventDefault()});s.addEventListener('pointermove',e=>{if(!start)return;let p=xy(e);for(let [k,v] of Object.entries({x:Math.min(p.x,start.x),y:Math.min(p.y,start.y),width:Math.abs(p.x-start.x),height:Math.abs(p.y-start.y)}))rect.setAttribute(k,v)});s.addEventListener('pointerup',e=>{if(!start)return;let p=xy(e),ids=[...s.querySelectorAll('[data-atlas-id]')].filter(a=>+a.dataset.x>=Math.min(p.x,start.x)&&+a.dataset.x<=Math.max(p.x,start.x)&&+a.dataset.y>=Math.min(p.y,start.y)&&+a.dataset.y<=Math.max(p.y,start.y)).map(a=>a.dataset.atlasId);rect.remove();start=null;opt.set([...new Set([...opt.selected,...ids])])});s.addEventListener('pointercancel',()=>{rect?.remove();start=null});return s}
+function legend(opt){const root=document.createElement("div");root.className="atlas-band-legend";langs.forEach(l=>{let a=document.createElement("span"),b=document.createElement("span");b.style.cssText=`display:inline-block;width:10px;height:10px;border:1px solid #555;background:${hue({language_group:l},opt.palette)};margin-right:4px`;a.append(b,T(l,opt.locale));root.append(a)});return root}
+function count(s,n,loc){let root=document.createElement('div');root.className='atlas-figure';root.append(s);root.setAttribute('aria-label',loc==='ja'?`${n}件`:`${n} publications`);return root}
+function val(r,k){let v=r[k]||'Unknown';return typeof v==='string'&&v.includes(';')?'Multiple':v==='unknown'?'Unknown':v}
+function matrix(rs,opt,xk,yk){let xs=[...new Set(rs.map(r=>val(r,xk)))],ys=[...new Set(rs.map(r=>val(r,yk)))];let order=(a,b,k)=>{let o=k==='language_group'?langs:k==='relevance_band'?bands:k==='theme'?themes:k==='stage'?stages:null;return o?o.indexOf(a)-o.indexOf(b):a.localeCompare(b)};xs.sort((a,b)=>order(a,b,xk));ys.sort((a,b)=>order(a,b,yk));if(!xs.length||!ys.length)return count(svg(850,40,'No records'),0,opt.locale);let L=185,cw=Math.max(95,Math.min(165,660/xs.length)),rh=58,W=L+xs.length*cw+6,H=55+ys.length*rh,s=svg(W,H,'Gatherplot matrix'),cells=[];xs.forEach((x,i)=>{let t=text(s,L+(i+.5)*cw,13,'',{'text-anchor':'middle','font-size':10});let words=T(x,opt.locale).split(' '),lines=[''];for(let w of words){if((lines.at(-1)+' '+w).length>20&&lines.at(-1))lines.push(w);else lines[lines.length-1]+=(lines.at(-1)?' ':'')+w}lines.forEach((l,j)=>add(t,'tspan',{x:L+(i+.5)*cw,dy:j?12:0},l))});ys.forEach((y,j)=>{text(s,3,47+(j+.5)*rh+3,T(y,opt.locale),{'font-size':10});xs.forEach((x,i)=>{let a=rs.filter(r=>val(r,xk)===x&&val(r,yk)===y),cx=L+(i+.5)*cw,cy=47+(j+.5)*rh;add(s,'rect',{x:cx-cw/2+1,y:cy-rh/2+1,width:cw-2,height:rh-2,fill:a.length?'#f3f3f3':'#fff',stroke:'#e5e5e5'});if(a.length)cells.push({a,cx,cy})})});let sz=Math.min(13,...cells.map(c=>pack(c.a.length,cw-8,rh-8,13)[0].step));for(let {a,cx,cy} of cells){if(opt.mode==='Normalized'){let n=a.length,k=getNumOfElementInLongAndShortEdgeUsingAspectRatioKeeping(cw-8,rh-8,n),dx=(cw-8)/k.numElementInLongEdge,dy=(rh-8)/k.numElementInShortEdge;a.forEach((r,i)=>mark(s,r,cx-(cw-8)/2+(Math.floor(i/k.numElementInShortEdge)+.5)*dx,cy-(rh-8)/2+(i%k.numElementInShortEdge+.5)*dy,dx*.88,dy*.88,opt))}else pack(a.length,cw-8,rh-8,sz).forEach((p,i)=>mark(s,a[i],cx+p.x,cy+p.y,p.step*.8,p.step*.8,opt))}return count(brush(s,opt),rs.length,opt.locale)}
+function radial(rs,opt,sectorKey,projection){let sectors=sectorKey==='theme'?themes:langs,W=1000,H=projection==='Year elevation'?690:790,cx=500,cy=projection==='Year elevation'?460:388,tilt=projection==='Year elevation' ? 0.53 : 1,R=[0,175,235,285,335],s=svg(W,H,'Core–periphery literature map'),pt=(r,a,z=0)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)*tilt-z];let fills=['#f5f5f5','#e8e8e8','#f3f3f3','#e2e2e2'];for(let i=3;i>=0;i--)add(s,'ellipse',{cx,cy,rx:R[i+1],ry:R[i+1]*tilt,fill:fills[i],stroke:'#222','stroke-width':.7});let span=2*Math.PI/sectors.length;sectors.forEach((v,k)=>{let a=-Math.PI/2+k*span;let [x,y]=pt(R[4],a);add(s,'line',{x1:cx,y1:cy,x2:x,y2:y,stroke:'#222','stroke-dasharray':'3 4'});let [lx,ly]=pt(R[4]+18,a+span/2);let anchor='middle';text(s,lx,ly,T(v,opt.locale),{'text-anchor':anchor,'font-size':11,'font-weight':600})});if(projection==='Year elevation'){add(s,'line',{x1:cx,y1:cy,x2:cx,y2:cy-168,stroke:'#777','stroke-dasharray':'5 4'});for(let yr of [1923,1980,2026])text(s,cx+5,cy-(yr-1923)/103*160,yr,{'font-size':9})}let placements=[];for(let b=0;b<bands.length;b++)for(let k=0;k<sectors.length;k++){let a=rs.filter(r=>r.relevance_band===bands[b]&&(sectorKey==='language_group'?(r.plot_language||r.language_group):r[sectorKey])===sectors[k]).sort((a,b)=>+a.year-+b.year||a.publication_id.localeCompare(b.publication_id)),n=a.length;if(!n)continue;let inner=R[b]+(b===0?24:12),outer=R[b+1]-11,amin=-Math.PI/2+k*span+.065,amax=amin+span-.13;let slots=[];for(let rr=inner;rr<=outer;rr+=14){let c=Math.max(1,Math.floor((amax-amin)*rr/14));for(let j=0;j<c;j++)slots.push([rr,amin+(j+.5)*(amax-amin)/c])}if(slots.length<n){slots=[];let nr=Math.ceil(Math.sqrt(n)),nc=Math.ceil(n/nr);for(let i=0;i<nr;i++)for(let j=0;j<nc;j++)slots.push([inner+(i+.5)*(outer-inner)/nr,amin+(j+.5)*(amax-amin)/nc])}let used=slots.length;for(let i=0;i<n;i++){let [r,ang]=slots[Math.floor((i+.5)*used/n)],z=projection==='Year elevation'?(+a[i].year-1923)/103*160:0,[x,y]=pt(r,ang,z),[gx,gy]=pt(r,ang);placements.push({record:a[i],x,y,gx,gy,z,w:projection==='Year elevation'?6:7})}}for(let p of placements)if(p.z&&opt.selected.includes(p.record.publication_id))add(s,'line',{x1:p.gx,y1:p.gy,x2:p.x,y2:p.y,stroke:'#222','stroke-dasharray':'2 3'});placements.sort((a,b)=>a.gy-b.gy).forEach(p=>mark(s,p.record,p.x,p.y,p.w,p.w,opt,'circle'));let root=count(brush(s,opt),placements.length,opt.locale);let leg=document.createElement('div');leg.className='atlas-band-legend';bands.forEach((b,i)=>{let e=document.createElement('span');e.textContent=`${i+1}. ${T(b,opt.locale)} (${rs.filter(r=>r.relevance_band===b).length})`;e.style.borderBottom=`5px solid ${fills[i]}`;leg.append(e)});root.prepend(leg);root.prepend(legend(opt));return root}
+function bibliography(rs,loc){let d=document.createElement('details');d.className='atlas-bibliography';let s=document.createElement('summary');s.textContent=loc==='ja'?`文献一覧とデータ（${rs.length}件）`:`Bibliography and data (${rs.length})`;d.append(s);let p=document.createElement('p');for(let [name,url] of [['BibTeX','references.bib'],['CSV audit','classification-audit.csv'],['JSON','references.json']]){let a=document.createElement('a');a.href=url;a.download='';a.textContent=name;p.append(a,'  ·  ')}d.append(p);let input=document.createElement('input');input.placeholder=loc==='ja'?'著者・題名・分類を検索':'Search author, title, classification';input.type='search';d.append(input);let list=document.createElement('ol');d.append(list);function show(){let q=input.value.toLowerCase();list.replaceChildren();for(let r of rs.filter(r=>[r.title,r.authors,r.year,r.audit_status,r.theme,r.language_group,r.publication_id,r.relevance_band].join(' ').toLowerCase().includes(q))){let li=document.createElement('li'),a=document.createElement('a');a.textContent=`${r.authors} (${r.year}). ${r.title}`;const link=r.source_url||r.audit_url;if(/^https?:\/\//.test(link||'')){a.href=link;a.target='_blank';a.rel='noopener'}let meta=document.createElement('small');meta.textContent=`${r.publication_id} · ${T(r.relevance_band,loc)} · ${r.audit_status}`;let b=document.createElement('button');b.textContent=loc==='ja'?'要約・分類':'Summary / coding';b.onclick=()=>openDetail(r,loc);li.append(a,document.createElement('br'),meta,' ',b);list.append(li)}}input.oninput=show;show();return d}
+
+
+function periodBins(start,step){
+  let a=[]; if(start<2000){a.push({lo:start,hi:1999,label:`${start}–1999`});start=2000;}
+  for(let y=start;y<=2026;y+=step){let hi=Math.min(y+step-1,2026);a.push({lo:y,hi,label:hi===y?String(y):`${y}–${String(hi).slice(2)}`});}return a;
+}
+function gatherShared(rs,opt,xs,ys,xkey,ykey,label){
+ const L=opt.locale==='ja'?185:230, top=18, bottom=48, gap=8, unit=10;
+ const groups=xs.map(x=>ys.map(y=>rs.filter(r=>xkey(r)===x&&ykey(r)===y).sort((a,b)=>langs.indexOf(a.plot_language||a.language_group)-langs.indexOf(b.plot_language||b.language_group)||+a.year-+b.year||a.publication_id.localeCompare(b.publication_id))));
+ // Data-dependent axis intervals, following the Figure 5 segmented-axis design.
+ // All marks share one size. Retain empty categories to make missing evidence visible.
+ const cols=xs.map((x,i)=>Math.max(3,Math.ceil(Math.sqrt(Math.max(0,...groups[i].map(g=>g.length))*2))));
+ const rows=ys.map((y,j)=>Math.max(2,...cols.map((c,i)=>Math.ceil(groups[i][j].length/c))));
+ const widths=cols.map(c=>Math.max(70,c*unit+8)), heights=rows.map(r=>Math.max(29,r*unit+8));
+ const prefix=(a,i)=>a.slice(0,i).reduce((s,v)=>s+v+gap,0);
+ const W=L+prefix(widths,widths.length)+8,H=top+prefix(heights,heights.length)+bottom;
+ const s=svg(W,H,label), baseline=H-bottom+1;
+ add(s,'path',{d:`M${L-4} ${top}V${baseline}H${W-8}`,stroke:'#444',fill:'none'});
+ xs.forEach((x,i)=>{let xx=L+prefix(widths,i),w=widths[i];add(s,'path',{d:`M${xx} ${baseline+5}v6h${w}v-6`,fill:'none',stroke:'#777'});text(s,xx+w/2,baseline+25,T(x,opt.locale),{'text-anchor':'middle','font-size':10});});
+ ys.forEach((y,j)=>{let yy=top+prefix(heights,j),h=heights[j];add(s,'path',{d:`M${L-9} ${yy}h-6v${h}h6`,fill:'none',stroke:'#222'});text(s,L-21,yy+h/2+3,T(y,opt.locale),{'text-anchor':'end','font-size':10});
+ xs.forEach((x,i)=>{let xx=L+prefix(widths,i),w=widths[i],g=groups[i][j];if(!g.length)return;
+ let ncol=cols[i],nr=Math.ceil(g.length/ncol),base=yy+(h+nr*unit)/2-unit/2;
+ // Gather marks by language within the same cell; no separate repeated language axes.
+ g.forEach((r,k)=>mark(s,r,xx+4+unit/2+(k%ncol)*unit,base-Math.floor(k/ncol)*unit,unit*.76,unit*.76,opt));
+ });});
+ let root=count(brush(s,opt),rs.length,opt.locale);root.classList.add('atlas-scroll');root.prepend(legend(opt));s.style.minWidth=`${Math.min(W,820)}px`;return root;
+}
+function history(rs,opt,by,step){
+ let periods=periodBins(opt.start,+step), lookup=r=>periods.find(p=>+r.year>=p.lo&&+r.year<=p.hi)?.label;
+ let ys=by==='Target language'?langs:stages;
+ return gatherShared(rs,opt,periods.map(p=>p.label),ys,lookup,r=>by==='Target language'?(r.plot_language||r.language_group):r.stage,'Historical Gatherplot');
+}
+const sharedFeatures = [{"code": "to_EntiM_C", "en": "Total entity mentions", "ja": "固有表現等の言及数", "source": "Section 6.5"}, {"code": "ra_VeSuT_C", "en": "Ratio of verbs to subordinating conjunctions", "ja": "動詞数と従属接続詞数の比", "source": "Section 6.5"}, {"code": "MTLDTTR_S", "en": "Measure of textual lexical diversity (MTLD)", "ja": "語彙多様性（MTLD）", "source": "Section 6.5"}, {"code": "SquaAvV_S", "en": "Adverb variation (SquaAvV_S)", "ja": "副詞の多様性（SquaAvV_S）", "source": "Section 6.5"}];
+function featurePlot(opt){
+ // Count units; four verified common predictors are identified, remaining units anonymous.
+ const vals=[['English',255,10,'Liu et al. (2025)'],['Chinese',221,10,'Liu et al. (2025)'],['Japanese',86,35,'Jingyi Liu (2024)']];
+ const s=svg(830,320,'Candidate and reduced feature sets: gathered count units'),L=175,top=20,h=79,step=7.3,cols=[9,30],widths=[cols[0]*step+20,cols[1]*step+20],xs=[L,L+widths[0]+40],by=top+3*h+8;
+ const labels=opt.locale==='ja'?['縮約集合','その他の候補']:['Reduced set','Other candidates'];
+ add(s,'path',{d:`M${L-5} ${top}V${by}H${xs[1]+widths[1]}`,fill:'none',stroke:'#555'});
+ xs.forEach((x,j)=>{add(s,'path',{d:`M${x} ${by+5}v6h${widths[j]}v-6`,fill:'none',stroke:'#222'});text(s,x+widths[j]/2,by+26,labels[j],{'text-anchor':'middle','font-size':11})});
+ vals.forEach(([l,n,k,source],i)=>{let y=top+i*h;add(s,'path',{d:`M${L-9} ${y}h-6v${h-8}h6`,fill:'none',stroke:'#222'});text(s,L-22,y+25,T(l,opt.locale),{'text-anchor':'end','font-size':13,'font-weight':600});text(s,L-22,y+41,source,{'text-anchor':'end','font-size':9,fill:'#666'});
+ [k,n-k].forEach((v,j)=>{let nr=Math.ceil(v/cols[j]),yy=y+(h-nr*step)/2;for(let q=0;q<v;q++){
+ const known = j===0 && l!=="Japanese" ? sharedFeatures[q] : null;
+ const group = labels[j];
+ const unknown = opt.locale==='ja' ? '個別特徴量名は未確認' : 'Individual feature name not verified';
+ const info = known ? `${known[opt.locale==='ja'?'ja':'en']} (${known.code})\n${T(l,opt.locale)} · ${group}\n${source} · ${known.source}` : `${T(l,opt.locale)} · ${group} · ${q+1}/${v}\n${unknown}\n${source}`;
+ const rect = add(s,'rect',{x:xs[j]+10+(q%cols[j])*step,y:yy+Math.floor(q/cols[j])*step,width:step-1.4,height:step-1.4,fill:j===0?hue({language_group:l},opt.palette):'#c9c9c9',stroke:'#777','stroke-width':.25,'aria-label':info,'data-feature-code':known?known.code:''});
+ add(rect,'title',{},info);
+ rect.style.cursor='help';
+ }});
+ text(s,xs[1]+widths[1]+20,y+35,`${n} → ${k}`,{'font-size':17,'font-weight':600});});
+ return s;
+}
+function evidence(rs,opt){
+ const readers=['L1','L2','L1 + L2','Other','Reader not specified'];
+ const ev=['Externally assigned','Self-rated','Human judgment','Behavioral','Mixed / auxiliary gaze','Evidence not specified'];
+ let rkey=r=>r.plot_reader;
+ let ekey=r=>r.plot_evidence;
+ return gatherShared(rs,opt,readers,ev,rkey,ekey,'Reader populations and difficulty evidence');
+}
+return {history,matrix,radial,featurePlot,evidence,bibliography,langs,bands,themes,stages,T};
+
+}
+```
+
+### データを探索する
+
+文献をクリックすると出典と監査メモを表示する。Shift＋クリック／ドラッグで図を横断して選択できる。追加時期による点の違いを廃止し、文献図の色・濃淡は対象言語を表す。各図の結論は全収録文献に基づき、フィルターは表示対象のみを変更する。
+
+文献の配置には @Park2024Gatherplot の分割軸Gatherplotを応用し、関連性の分類と可視化は本Atlas独自のものである。
+
+::: {.atlas-figure-controls}
+
+```{ojs}
+//| echo: false
+//| output: false
+viewof palette = {
+ const root=document.createElement("span");
+ const read=()=>{try{return window.atlasPalette || (localStorage.getItem("atlas-palette")==="Color"?"Color":"Monochrome")}catch{return "Monochrome"}};
+ root.value=read(); root.hidden=true;
+ const sync=()=>{const next=read();if(root.value!==next){root.value=next;root.dispatchEvent(new Event("input",{bubbles:true}))}};
+ window.addEventListener("atlas-palette-change",sync); invalidation.then(()=>window.removeEventListener("atlas-palette-change",sync));
+ return root;
+}
+```
+
+```{ojs}
+//| echo: false
+viewof start = Inputs.select([1920,1990,2000,2010,2015,2020], {label:locale==="ja"?"開始年":"From year",value:1920})
+```
+
+```{ojs}
+//| echo: false
+viewof languageFilter = Inputs.checkbox(atlas.langs,{label:locale==="ja"?"対象言語":"Target language",value:atlas.langs,format:v=>atlas.T(v,locale)})
+```
+
+```{ojs}
+//| echo: false
+viewof selected = {
+ const root=document.createElement("div");const button=document.createElement("button");const label=document.createElement("span");root.value=[];
+ root.setSelection=ids=>{root.value=ids;label.textContent=locale==="ja"?`  ${ids.length}件選択`:`  ${ids.length} selected`;root.dispatchEvent(new Event("input",{bubbles:true}));};
+ button.textContent=locale==="ja"?"選択解除":"Clear selection";button.onclick=()=>root.setSelection([]);root.append(button,label);return root;
+}
+```
+
+:::
+
+```{ojs}
+//| echo: false
+//| output: false
+selectionControl = viewof selected
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+setSelection = ids => selectionControl.setSelection(ids)
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+filtered = data.filter(r=>+r.year>=start&&+r.year<=2026&&languageFilter.includes(r.plot_language||r.language_group))
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+opt = ({palette,start,locale,selected,set:setSelection,mode:"Absolute"})
+```
+
+### 日本語の体系的な特徴量選択は収録文献上で比較的遅く確認される
+
+収録文献では英語の特徴量列挙は2007年、中国語の特徴量選択は2015年、日本語のステップワイズ選択は2024年に確認される。非対称的発展の仮説を支持する事例だが、分野全体の初出年や一律の遅れを示さない [@P089; @P107; @P027]。
+
+::: {.atlas-figure-controls}
+
+```{ojs}
+//| echo: false
+viewof historyBy = Inputs.radio(["Research direction","Target language"],{label:locale==="ja"?"縦軸":"Y axis",value:"Research direction",format:v=>locale==="ja"?(v==="Research direction"?"研究方向":"対象言語"):v})
+```
+
+```{ojs}
+//| echo: false
+viewof timeBin = Inputs.radio([1,5,10],{label:locale==="ja"?"期間（年）":"Years per interval",value:5})
+```
+
+:::
+
+::: {#fig-history .atlas-figure-block}
+
+```{ojs}
+//| echo: false
+atlas.history(filtered,opt,historyBy,timeBin)
+```
+
+Reference Atlas収録123件の研究方向・年代・対象言語別分布。代表的研究 [@P089; @P107; @P010; @P027]。Gatherplotの表示設計は @Park2024Gatherplot に基づく。
+
+:::
+
+@fig-history に示すように、研究方向と期間の索引を共通化した。1点は1文献、濃淡・色は対象言語。区間の幅は経過年数を表さない。
+
+年代別の図では、同じ研究方向の行を追い、言語ごとの分布を比較する。候補特徴量の拡充、特徴量選択、読解行動による検証は並行して進みうる。日本語でも @P027 による体系的な特徴量選択が報告されている。検討すべき課題は候補特徴量の範囲と説明力である。
+
+### 日本語ARAでは操作化可能な特徴量の拡充が課題となる
+
+英中比較研究では255／221特徴量と共通10特徴量集合、日本語研究では86候補から35特徴量が選択された。少数特徴量の最適性を論じる前に、日本語の操作化可能な特徴量の拡充を検討する必要がある。研究間の数値だけで成熟度は比較できない [@P029; @P027]。
+
+::: {#fig-features .atlas-figure-block}
+
+```{ojs}
+//| echo: false
+atlas.featurePlot(opt)
+```
+
+英中比較研究と日本語研究における候補特徴量数および縮約集合の比較 [@P029; @P027]。選定した研究の報告値を比較する。
+
+:::
+
+@fig-features に示すように、縮約集合とその他の候補を全言語で共通の軸に配置する。1点は報告された特徴量1件に対応し、出典で確認できた項目のみ名称を示す。[@P029; @P027]。
+
+@P029 は英語・中国語の文単位の難易度評価で、言語別ツールから特徴量を抽出し、データセット間で共通して有意な特徴量を検討した。@P027 は日本語教科書の難易度評価に86の候補特徴量を用い、ステップワイズ法で35の特徴量を選択し、0.880の正解率を報告した。分析単位や選択基準が異なるため、数の差自体を研究水準の差と解釈することはできない。図の点にカーソルを合わせると確認済みの特徴量名を表示する。未確認の点は匿名の計数単位として扱う。現時点では @P029 の第6.5節から確認できた共通特徴量4項目を記録している。
+
+### サプライザル・表記・ゼロ照応のARA特徴量化を検討する必要がある
+
+文脈予測可能性（サプライザル）、表記経験、ゼロ照応は読解研究から得られる候補である。日本語ARAへの操作化と読者の母語による効果の違いを検証する必要がある。周辺研究の存在は既存ARAでの未使用を証明しない [@P061; @P097; @S02]。
+
+::: {.atlas-figure-controls}
+
+```{ojs}
+//| echo: false
+viewof sectorKey = Inputs.radio(["theme","language_group"],{label:locale==="ja"?"扇形の分類":"Sector by",value:"theme",format:v=>v==="theme"?(locale==="ja"?"テーマ":"Theme"):(locale==="ja"?"対象言語":"Language")})
+```
+
+```{ojs}
+//| echo: false
+viewof projection = Inputs.radio(["Flat","Year elevation"],{label:locale==="ja"?"表示":"View",value:"Flat",format:v=>locale==="ja"?(v==="Flat"?"平面":"年次・高さ"):v})
+```
+
+```{ojs}
+//| echo: false
+viewof featureFocus = Inputs.select(["All themes","Surprisal","Orthography","Zero anaphora","Lexical familiarity","Learner behavior","Other research"],{label:locale==="ja"?"候補特徴量":"Candidate feature",value:"All themes",format:v=>locale==="ja"?({"All themes":"全テーマ","Surprisal":"サプライザル","Orthography":"表記","Zero anaphora":"ゼロ照応","Lexical familiarity":"語彙親密度","Learner behavior":"学習者の読解行動","Other research":"その他の関連研究"}[v]):v})
+```
+
+```{ojs}
+//| echo: false
+viewof bandFilter = Inputs.checkbox(atlas.bands,{label:locale==="ja"?"関連性":"Relevance",value:atlas.bands,format:v=>atlas.T(v,locale)})
+```
+
+:::
+
+```{ojs}
+//| echo: false
+//| output: false
+featureExamples = Object.fromEntries(["All themes","Surprisal","Orthography","Zero anaphora","Lexical familiarity","Learner behavior","Other research"].map(k=>[k,k==="All themes"?null:data.filter(r=>r.candidate_labels.includes(k)).map(r=>r.publication_id)]))
+```
+
+::: {#fig-radial .atlas-figure-block}
+
+```{ojs}
+//| echo: false
+atlas.radial(filtered.filter(r=>bandFilter.includes(r.relevance_band)&&(!featureExamples[featureFocus]||featureExamples[featureFocus].includes(r.publication_id))),opt,sectorKey,projection)
+```
+
+日本語ARAの中核・周辺研究。サプライザル、表記転移、ゼロ照応、語彙特性の代表的研究 [@P061; @P096; @P097; @P098; @P026; @S02; @P053]。中心からの距離は研究テーマとの関連性を表す。
+
+:::
+
+@fig-radial に示すように、サプライザル・母語の表記経験・ゼロ照応の関連研究を示す。日本語ARAへの導入状況の確認、操作化と検証を今後の課題とする。候補特徴量フィルターは代表例のみを表示する。中心からの距離は関連性を表す。
+
+周辺研究から候補特徴量を導く際には、理論的な関連性と計算可能性を区別する。サプライザルは文脈における予測可能性、表記指標は文字種の分布や表記選択、ゼロ照応指標は省略された項の復元に関する処理を捉える候補となる。語彙親密度も読者別の語彙知識を捉える手段になりうる [@P053]。各特徴量について分析単位、抽出方法、集約方法、検証対象を定義し、文長・頻度などの基準モデルに対する追加的な予測効果を検討する。
+
+### 母語話者と第二言語学習者の読解行動を区別した検証が必要である
+
+2018年の実験では母語話者の視線データが学習者の視線データを代替できたが、母語間で認知効果が等しいとは限らない。母語話者・第二言語学習者それぞれの読解行動による検証と読者間の一般化を検討する。難易度指標が未確認の文献も残る [@P114]。
+
+::: {.atlas-figure-controls}
+
+```{ojs}
+//| echo: false
+viewof validationScope = Inputs.radio(["All related studies","Direct ARA (core)"],{label:locale==="ja"?"対象範囲":"Scope",value:"All related studies",format:v=>locale==="ja"?(v==="All related studies"?"全関連研究":"中核ARA研究"):v})
+```
+
+:::
+
+::: {#fig-evidence .atlas-figure-block}
+
+```{ojs}
+//| echo: false
+atlas.evidence(filtered.filter(r=>validationScope==="All related studies"||r.relevance_band==="Core"),opt)
+```
+
+収録文献における読者区分と難易度指標。主観的難易度評価・視線による検証の代表的研究 [@P113; @P114; @P020; @P021]。表示設計は @Park2024Gatherplot に基づく。
+
+:::
+
+@fig-evidence に示すように、読者区分と難易度指標の軸を共通化し、濃淡・色は対象言語を表す。対象範囲の切替で中核ARAに絞り込める。行動指標には関連する読解研究も含む。不明は研究の不存在を意味しない。
+
+認知的妥当性を検証するには、何を測定したかを明示する必要がある。視線停留時間や自己ペース読み時間はオンライン処理の側面を捉え、理解度は読解の成否を補足する。母語話者のデータによる検証は重要な出発点となるが、母語背景による効果の差を調べるには学習者の行動データが必要となる。@P114 の視線情報統合および @P021 のL1/L2処理負荷の比較を踏まえ、文長、習熟度、読者・文章の反復観測を考慮し、未知の文章や読者への汎化性能を検討する。
+
+### なぜこの四つの研究対象か
+
+**サプライザル：** 英語の読解行動を基準とした比較では、従来の公式・NLP・商用・LLMによる難易度指標よりも、特にサプライザルが有力であった [@P023]。日本語での分析単位と集約方法を検証する。
+
+**表記バランス：** 修士論文では漢字圏・非漢字圏学習者向け日本語教材の表記ゆれを計量した。本研究はその発展として、表記選択と文字種構成を読解行動に結びつける。母語の文字体系と単語認識の関連も報告されている [@P097; @P098]。
+
+**ゼロ照応：** 田中・李の28名の質問紙調査は難しいと指摘された文の特徴として主語の省略を挙げた [@P086]。英語ARAの特徴量選択研究 [@P010] と日本語ゼロ代名詞解析 [@S02] を接続し、暗黙の項の検出、照応先の推定、距離・曖昧性などの計算による操作化を検討する。英語側の該当特徴量名と日本語ARAでの未使用は未確定である。
+
+**学習者の読解行動：** 母語話者の読み時間だけでは母語・習熟度・漢字知識と特徴量との交互作用を推定できない。学習者のSPRと理解度を収集し、対象読者別の妥当性を検証する [@P113; @P114; @P023]。
+
+## 研究課題と本研究の構成
+
+先行研究の整理から、特徴量の操作化、読者特性の考慮、認知的妥当性の検証という相互に関連する三つの研究課題が導かれる。本研究では、これらを個別の課題として扱うだけでなく、最終的な母語別リーダビリティモデルの構築へと接続する。
+
+### 1. サプライザルと読解行動
+
+**認知的妥当性の検証：** 従来の文章難易度指標と心理言語学的特徴量が、同一の行動指標をどの程度説明できるのかを比較する。日本語母語話者の視線計測データおよび対応付けが可能な場合の自己ペース読文データを用い、サプライザルが従来指標に加えてどの程度の説明力を持つのかを検証する。分析単位を明示し、長さや頻度などの影響を考慮する。この研究で母語話者の読解処理に関する基準を構築し、学習者に対する効果を別途検証する [@P061; @P021; @P114]。
+
+### 2. 表記バランス
+
+**特徴量の操作化：** 文章全体の文字種比率では、語彙項目や品詞、文節によって異なる表記の分布を捉えにくい。そこで、言語単位ごとの表記バランスを再現可能な計算指標として定義し、読解行動の説明への寄与を検討する。さらに、文字体系に関する既有知識によってその効果が異なるかを検証することで、特徴量の操作化と読者特性の考慮を接続する。ゼロ照応などの談話現象も今後検討すべき特徴量候補と位置づける [@P097; @S02]。
+
+### 3. 語彙親密度と学習者データ
+
+**読者特性の考慮：** コーパス頻度は語の使用実態を反映する一方、親密度は対象となる読者集団の語彙知識を捉える手掛かりとなりうる。日本語教材と学習者の産出データを用いて、親密度と頻度の役割を比較し、習熟度や母語による差を検討する。教材と産出データから受容・産出に関する言語的特性を把握し、オンライン読解行動は別途測定する [@P053; @P112; @P113]。
+
+### 4. 母語別モデルへの統合
+
+前三研究から得られる特徴量、読者属性、検証方法を統合し、文章の特徴と読者特性の相互作用を考慮したモデルを構築する。母語群ごとに固定的な難易度を割り当てるのではなく、同じ特徴量が異なる読者に及ぼす効果の差を推定することを目指す。対象読者の行動データが得られる範囲で認知的妥当性と一般化可能性を検証する。最終的には、読者によって異なる日本語の読解負荷を説明・予測するモデルへと発展させる [@P097; @P114; @P021]。
+
+| 研究課題 | 本研究の構成 | 期待される貢献 |
+|---|---|---|
+| 認知的妥当性 | サプライザルと読解行動 | 日本語の認知的特徴量の検証基盤 |
+| 特徴量の操作化 | 表記バランス | 言語単位に基づく表記特徴量 |
+| 読者特性の考慮 | 語彙親密度と学習者データ | 学習者属性に応じた語彙的難易度の推定 |
+| 統合 | 母語別モデル | 文章・読者の相互作用と妥当性の検証 |
+
+## 各研究課題の具体的な取り組み
+
+### 研究課題1：認知的妥当性 — サプライザルと読み時間からみた日本語リーダビリティの分析
+
+**研究対象との接続：** 🧠 サプライザル：英語の読解行動で有力な予測因子 → 日本語で分析単位と認知的妥当性を検証 [@P023]。
+
+**研究の問い：** 従来のリーダビリティ公式と心理言語学的特徴量は、日本語母語話者の読み時間をどの程度捉えるのか。特に、サプライザルの正規化単位とテキストの集約単位に着目した ([王・ホドシチェク 2026](#ref-WangHodoscek2026))。
+
+**方法：** 実験AではBCCWJ-EyeTrackの新聞記事20篇・母語話者24名を対象とし、6種類の読み時間指標とARI、Lee公式、柴崎公式、語彙密度、頻度、長さ、サプライザルの相関を比較した。rinna/japanese-gpt2-mediumによるサプライザルを文・画面（段落相当）へ集約し、トークン数と文節数による正規化を比較した。実験BではBCCWJ-SPR2の国語教科書37サンプル（小17・中9・高11）、母語話者200名のデータを用い、文章単位で指標の分布を検討した。
+
+![実験A：原論文図1のFirst Pass Timeパネルから選んだ5指標の概算値（小数第1位、信頼区間省略）。出典：([王・ホドシチェク 2026](#ref-WangHodoscek2026))、p.3906。](task-plots/task1-fpt-ja.svg){#fig-task1-fpt}
+
+**主な結果：** 文・段落では文節正規化サプライザルが有力で、トークン正規化より読み時間との対応が強い。柴崎公式も一定の相関を示す。一方、文章単位の教科書分析では文節平均の識別力が弱まり、平均トークン長・文サプライザルの方が学年間の差を捉えやすい傾向があった。成人の読み時間は学年ラベルと単純には一致しない。
+
+**博士論文への接続：** この結果は正規化・集約方法を検討する必要性を示す。相関分析は因果関係や学習者への一般化を保証しないため、長さ・頻度を統制した混合効果モデルと対象読者の行動データによる検証を次の課題とする。
+
+[王・ホドシチェク（2026）：原論文PDF](https://www.anlp.jp/proceedings/annual_meeting/2026/pdf_dir/Q8-9.pdf)。
+
+### 研究課題2：特徴量の操作化 — Kanji-Kana-Surp
+
+**研究対象との接続：** 🔤 表記バランス：修士論文の教材表記ゆれ分析 → 文字種構成を操作化し、読み行動で検証する。
+
+**研究の問い：** 日本語の文字種比率だけで表記の難しさを表現できるのか。語の表記選択を文脈予測可能性と結びつけ、語彙・品詞・文節レベルの表記特徴量を検討する。
+
+**計算の考え方：** 因果言語モデルのトークン $t_j$ に対するサプライザルは $s(t_j)=-\log_2 P(t_j\mid t_{<j})$ で定義する。表記の変更に伴いトークン分割が変わるため、モデルのトークン平均だけで比較せず、対応する言語単位の総和や文節平均も検討する。表記バランスは文字種の条件付き分布として別途定義し、読解行動との関係を評価する。
+
+![表記候補の漢字比率：同一の名詞文節「研究発表」の表記候補について文字数から算出。](task-plots/task2-orthography-ja.svg){#fig-task2-orthography}
+
+同じ文節の漢字表記と仮名表記では文字種比率が変わり、文脈を含むモデルのトークン化も変わりうる。文字数と予測可能性を区別して扱う必要がある。
+
+![条件付き確率とサプライザルの理論曲線。](task-plots/task2-surprisal-ja.svg){#fig-task2-surprisal}
+
+**現段階の成果と次の検証：** Kanji-Kana-Surpは表記とサプライザルを探索する実装である。上図は文字種比率の計算例とサプライザルの理論曲線を示す。次段階では同じ文脈に置いた表記候補のスコアを比較し、品詞・語彙頻度・文字数を考慮して、読み時間との関係および母語・漢字知識による効果の差を検証する。
+
+Kanji-Kana-Surp で表記選択とサプライザルを探索し、OrthoBalance で文字種構成の予測的寄与を検証する。分析単位をモデル・トークン、語彙項目・形態素、文節、文へと区別する。トークン分割はモデルに依存し、図中の語彙・文節境界は説明用である。文節の H/E を文全体で再計算することと、文節ごとの H/E を平均することは異なる操作であり、文・文章レベルの評価は今後の検証対象となる。
+
+![トークンから文までの分析単位（概念図）。](task-plots/task2-units-ja.svg){#fig-task2-units}
+
+[Kanji-Kana-Surp（インタラクティブデモ）](https://huggingface.co/spaces/wxy1101/Kanji-Kana-Surp)。
+
+
+### 研究課題2：OrthoBalanceによる表記構成の予備検証
+
+**定義：** 文節 $b$ の漢字・ひらがな・カタカナの比率を $p_b$ とし、文字種の多様性 $H_b$ と期待からの逸脱 $E_b$ を別々に定義する。
+
+$$
+H_b=-\frac{\sum_s p_s\log p_s}{\log 3},\qquad E_b=D_{\mathrm{JS}}(p_b,q_{\mathrm{reference}}).
+$$
+
+$H$ は文字種比率の非線形要約であり、$E$ は外部参照分布との Jensen–Shannon ダイバージェンスである。対象3文字種を含まない単位は未定義とする。期待分布は global、POS-head、POS-config を比較する。H/E の大小を難易度の順位とは仮定しない。
+
+![HとPOS条件付きE：同一文節の表記候補と仮想期待分布。](task-plots/task2-he-ja.svg){#fig-task2-he width="88%"}
+
+**四象限の例：** 独立した名詞文節「研究発表」の表記候補を用いる。「けんきゅうはっぴょう」と「研究発表」はともに単一文字種でH=0となる。「研究はっぴょう」は漢字2字・ひらがな5字の混在でH≈0.545となる。仮名優勢の期待に対する全漢字表記は大きなEを示し、同様の混在を期待する場合は混在表記のEが小さくなる。四象限には仮想参照分布による相対的分類を示し、実際のEはコーパスから推定する。
+
+**特徴量の定義と役割：** 構造特徴は文節の長さなどの形態的・構造的条件を捉え、語彙特徴は語の使用頻度などの語彙的条件を捉える（例示。P1の実装列一覧は別途確認する）。文字種比率は漢字・ひらがな・カタカナの各割合を表す。文字種ラン（script run）は同じ文字種が連続する最大区間であり、例えば「研究はっぴょう」は漢字2字とひらがな5字の2ランを持つ。ラン数・連続長などは構成比だけでは失われる文字種のまとまりを表現できる。Hは3文字種の比率の正規化エントロピーで、単一文字種で0、3文字種の均等混在で1となる。Eは実際の比率 $p_b$ と参照分布 $q$ のJensen–Shannonダイバージェンスであり、global Eは全体の期待、POS-head Eは文節の主辞品詞に条件付けた期待、POS-config Eは品詞構成に条件付けた期待とのずれを捉える。参照分布の推定には刺激原資料を除いた外部コーパスを用いる。
+
+**切除比較の考え方：** P1（構造＋語彙）を起点に、P2（P1＋文字種比率＋ラン）、P2＋H、P2＋H＋Eを同じ評価分割で比較する。比率は構成、ランは配列、Hは構成の非線形要約、Eは期待との不一致を表す。Hは比率から決まるため、非線形比率モデルとの比較が必要となる。
+
+**方法：** BCCWJ-EyeTrack の24名・20実験記事条件（11原PNサンプル）、1,465文節、各主要アウトカム8,790観測を用いた。刺激11原サンプルを除いた外部PN参照（1,461サンプル、472,030文節）から期待分布を作成し、原サンプル単位の外側5分割CVで評価した。SPT occurrence は再読発生の二値予測、SELF は自己ペース読みの対数時間予測であり、観測キーは重ならない。P1 は構造＋語彙、P2 は P1＋文字種比率＋文字種ラン（同一文字種の連続）である。
+
+![SPTの held-out log loss 削減量（対P1）。出典：OrthoBalance v0.20 研究進捗ダイジェスト（2026年11月、未公刊）。](task-plots/task2-spt-ja.svg){#fig-task2-spt}
+
+SPTでは P2 の0.585559から H の追加で0.584206へ改善（差0.001353、11原サンプル中9で改善）。原サンプル平均の探索的95%区間は [0.000749, 0.002612]。global E の追加利得はごく小さく（0.000138、元資料の丸め前差）、POS条件付き E は改善しなかった。
+
+![SELFの log RMSE 削減量（対P1）。出典：同 v0.20 ダイジェスト。](task-plots/task2-self-ja.svg){#fig-task2-self}
+
+SELFでは P1 の0.455753から P2 の0.451118へ改善したが、H（0.451137）や H＋global E（0.451142）の追加利得はない。両アウトカムの尺度は異なるため、削減量を横断比較しない。
+
+**次の検証：** 独立原資料は11件であり、区間は探索的・多重比較未調整である。非線形文字種比率を対照にし、LM surprisal を強化ベースラインへ追加して H の独立した予測寄与を検討する。E の定式化は再検討中であり、文書可読性・理解度・学習者への一般化は未検証である。
+
+### 研究課題3：読者特性 — 自己ペース読文（SPR）
+
+**研究対象との接続：** 👥 学習者の読解行動 × 🔗 ゼロ照応：母語別の効果を検証し、主語省略などの談話特徴は抽出法の確立後に候補とする [@P086; @P114]。
+
+同じ日本語文章を異なる母語背景の学習者に文節単位で提示し、読み時間を記録する実験を構想する。母語・習熟度・漢字知識を区別し、語彙親密度、表記、サプライザルなどの文章特徴との相互作用を検討する。理解度課題を補助指標とし、母語話者の行動データから得られた知見の学習者への一般化を調べる。今後、この実験計画に基づきデータを収集する。
+
+## 結論と限界
+
+本研究は、文節を単位とする言語特徴と読者特性を結びつけ、読解行動を用いて検証する。研究課題1では、文節平均サプライザル（文脈に基づく情報量）が文・段落の読み時間と対応することを確認した。研究課題2では、文字種比率（構成）、文字種ラン（同一文字種の連続）、H（構成の多様性）、E（期待分布からの逸脱）を区別した。比率・ランはSPTとSELFの予測を改善し、HはSPT発生に小幅な追加利得を示した。今後は非線形比率・LMサプライザルを含む対照モデルとEの再定式化を検討する。研究課題3では、母語・習熟度・漢字知識に応じた読み時間と理解度を収集し、サプライザル・表記・ゼロ照応などの効果の読者差を検証する。文書レベルの難易度への一般化も今後の課題とする。
+
+本稿では選定した123件を対象に研究動向を比較する。未確認の分類は監査表に残している。
+
+```{ojs}
+//| echo: false
+atlas.bibliography(data,locale)
+```
+
+## 参考文献 {.unnumbered}
+
+::: {#refs}
+:::

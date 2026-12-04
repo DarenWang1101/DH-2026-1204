@@ -1,0 +1,1113 @@
+---
+title: "対象者母語別の日本語リーダビリティ計算"
+subtitle: "言語別のリーダビリティ評価から認知的根拠に基づく母語別モデルへ"
+lang: ja
+author: "王　簫影"
+date: "2026-12-04"
+date-format: "YYYY-MM-DD"
+bibliography: references.bib
+nocite: |
+  @WangHodoscek2026
+csl: atlas-author-date-ja.csl
+link-citations: true
+reference-section-title: 参考文献
+format:
+  revealjs:
+    theme: [white, atlas.scss]
+    width: 1600
+    height: 1000
+    slide-number: true
+    transition: fade
+    transition-speed: fast
+    controls: true
+    hash: true
+    embed-resources: true
+    include-after-body: global-controls.html
+    center: false
+    smaller: true
+    margin: 0.035
+    fig-cap-location: bottom
+---
+
+## I · 研究の関心①：リーダビリティ {.scope-slide .early-scope}
+
+::::: {.scope-time-chart}
+
+::: {.scope-time-header}
+
+研究の問い
+
+:::
+
+::: {.scope-time-axis}
+
+[1940]{.scope-tick style="left:0.0000%"}
+
+[1960]{.scope-tick style="left:23.2558%"}
+
+[1980]{.scope-tick style="left:46.5116%"}
+
+[2000]{.scope-tick style="left:69.7674%"}
+
+[2026]{.scope-tick style="left:100.0000%"}
+
+:::
+
+:::: {.scope-time-row .research-node .n0 .fragment .fade-in fragment-index="0"}
+
+::: {.scope-time-label}
+
+**📖 従来のARA**
+
+
+
+「この文章はどの程度読みにくいのか？」のような問いを立てる。
+
+:::
+
+::: {.scope-time-track style="--at:9.3023%"}
+
+
+
+[1948]{.scope-time-dot}
+
+
+
+[Flesch]{.scope-time-author}
+
+
+
+:::
+
+::::
+
+:::::
+
+
+:::: {.scope-insights}
+::: {.scope-insight .fragment .fade-in fragment-index="0"}
+💡 文や語の長さなど、文章から抽出可能な特徴量を使って難易度を推定する [@P111]。
+:::
+
+::: {.scope-insight .scope-reserved}
+&nbsp;
+:::
+
+::: {.scope-insight .scope-reserved}
+&nbsp;
+:::
+::::
+
+::: {.notes}
+年は代表文献の出版年。概念的な範囲を示す。
+
+Readability / リーダビリティ
+
+How difficult is this text?
+
+リーダビリティとは文章を読み、理解する際の難しさに関わる概念である。自動リーダビリティ評価（ARA）はその難易度を計算によって推定する。
+:::
+
+## I · 研究の関心②：日本語学習者 {.scope-slide .early-scope}
+
+::::: {.scope-time-chart}
+
+::: {.scope-time-header}
+
+研究の問い
+
+:::
+
+::: {.scope-time-axis}
+
+[1940]{.scope-tick style="left:0.0000%"}
+
+[1960]{.scope-tick style="left:23.2558%"}
+
+[1980]{.scope-tick style="left:46.5116%"}
+
+[2000]{.scope-tick style="left:69.7674%"}
+
+[2026]{.scope-tick style="left:100.0000%"}
+
+:::
+
+:::: {.scope-time-row .research-node .n0}
+
+::: {.scope-time-label}
+
+**📖 従来のARA**
+
+
+
+「この文章はどの程度読みにくいのか？」のような問いを立てる。
+
+:::
+
+::: {.scope-time-track style="--at:9.3023%"}
+
+
+
+[1948]{.scope-time-dot}
+
+
+
+[Flesch]{.scope-time-author}
+
+
+
+:::
+
+::::
+
+:::: {.scope-time-row .research-node .n1 .fragment .fade-in fragment-index="0"}
+
+::: {.scope-time-label}
+
+**👥 学習者向けARA**
+
+
+
+「この文章は学習者にとってどの程度読みにくいのか？」のような問いを立てる。
+
+:::
+
+::: {.scope-time-track style="--at:74.4186%"}
+
+
+
+[2004]{.scope-time-dot}
+
+
+
+[Greenfield]{.scope-time-author}
+
+
+
+:::
+
+::::
+
+:::::
+
+
+:::: {.scope-insights}
+::: {.scope-insight}
+💡 文や語の長さなど、文章から抽出可能な特徴量を使って難易度を推定する [@P111]。
+:::
+
+::: {.scope-insight .fragment .fade-in fragment-index="0"}
+💡 学習者の習熟度によって難易度は変わりうるため、対象読者に応じた特徴量と評価基準を検討する [@H06; @P089]。
+:::
+
+::: {.scope-insight .scope-reserved}
+&nbsp;
+:::
+::::
+
+::: {.notes}
+Readability → **Japanese learners**
+
+How difficult is this text for language learners?
+
+同じ言語的特徴を持つ文章でも、学習者の日本語能力によって読解の負荷が異なる可能性がある。学習者特性を考慮した評価には先行研究がある [@P112; @P113]。
+:::
+
+## I · 研究の関心③：母語・文字体系 {.scope-slide .early-scope}
+
+::::: {.scope-time-chart}
+
+::: {.scope-time-header}
+
+研究の問い
+
+:::
+
+::: {.scope-time-axis}
+
+[1940]{.scope-tick style="left:0.0000%"}
+
+[1960]{.scope-tick style="left:23.2558%"}
+
+[1980]{.scope-tick style="left:46.5116%"}
+
+[2000]{.scope-tick style="left:69.7674%"}
+
+[2026]{.scope-tick style="left:100.0000%"}
+
+:::
+
+:::: {.scope-time-row .research-node .n0}
+
+::: {.scope-time-label}
+
+**📖 従来のARA**
+
+
+
+「この文章はどの程度読みにくいのか？」のような問いを立てる。
+
+:::
+
+::: {.scope-time-track style="--at:9.3023%"}
+
+
+
+[1948]{.scope-time-dot}
+
+
+
+[Flesch]{.scope-time-author}
+
+
+
+:::
+
+::::
+
+:::: {.scope-time-row .research-node .n1}
+
+::: {.scope-time-label}
+
+**👥 学習者向けARA**
+
+
+
+「この文章は学習者にとってどの程度読みにくいのか？」のような問いを立てる。
+
+:::
+
+::: {.scope-time-track style="--at:74.4186%"}
+
+
+
+[2004]{.scope-time-dot}
+
+
+
+[Greenfield]{.scope-time-author}
+
+
+
+:::
+
+::::
+
+:::: {.scope-time-row .research-node .n2 .fragment .fade-in fragment-index="0"}
+
+::: {.scope-time-label}
+
+**🔤 母語別ARA**
+
+
+
+「言語的背景の異なる学習者にとってどの程度読みにくいのか？」のような問いを立てる。
+
+:::
+
+::: {.scope-time-track style="--at:83.7209%"}
+
+
+
+[2012]{.scope-time-dot}
+
+
+
+[Beinborn et al.]{.scope-time-author}
+
+
+
+:::
+
+::::
+
+:::::
+
+
+:::: {.scope-insights}
+::: {.scope-insight}
+💡 文や語の長さなど、文章から抽出可能な特徴量を使って難易度を推定する [@P111]。
+:::
+
+::: {.scope-insight}
+💡 学習者の習熟度によって難易度は変わりうるため、対象読者に応じた特徴量と評価基準を検討する [@H06; @P089]。
+:::
+
+::: {.scope-insight .fragment .fade-in fragment-index="0"}
+💡 母語と文字体系の経験を考慮し、習熟度とは別に、言語的背景による特徴量の効果の違いを検証する [@P112; @P097]。
+:::
+::::
+
+::: {.notes}
+Readability → Japanese learners → **L1 background / orthography**
+
+How difficult is this text for learners with different linguistic backgrounds?
+
+漢字圏・非漢字圏という区分を出発点とし、母語、日本語能力、実際の漢字知識を区別して検討する。母語の文字体系と日本語の単語認識の関係については @P097 が検討している。
+:::
+
+## I · 問題提起：同じ文章、異なる読者 {.scope-slide}
+
+::: {.reader-contrast}
+::: {.contrast-text}
+**同じ文節・異なる表記**
+
+[明日は]{.contrast-focus}大学で研究発表を行う。
+
+[あしたは]{.contrast-focus}大学で研究発表を行う。
+:::
+::: {.contrast-questions}
+::: {.contrast-row .fragment .fade-in fragment-index="0"}
+**👤 日本語母語話者**
+
+どちらの表記が文脈に合うか？
+:::
+::: {.contrast-row .fragment .fade-in fragment-index="1"}
+**👤 漢字に慣れた学習者**
+
+漢字知識は語の認識を助けるか？
+:::
+::: {.contrast-row .fragment .fade-in fragment-index="2"}
+**👤 漢字に不慣れな学習者**
+
+仮名表記は処理負荷を変えるか？
+:::
+:::
+:::
+
+::: {.clean-takeaway .fragment .fade-in fragment-index="3"}
+💡 同じ文章でも、語彙知識・習熟度・文字体系の経験によって処理負荷が変わりうる。文章の特徴と読者の特性を分けて評価することが、母語別モデルの出発点となる [@P097; @P114]。
+:::
+
+::: {.notes}
+同じ文章は、異なる読者に同じ読解負荷をもたらすのか？
+
+表記以外を固定した比較例から、読者別の検証課題を導く。
+:::
+
+## II · 研究の目的 {.scope-slide}
+
+<svg class="nested-scope" viewBox="0 0 1050 485" role="img" aria-label="Nested research scopes" xmlns="http://www.w3.org/2000/svg"><g class="fragment fade-in research-node n0" data-fragment-index="0"><rect x="305" y="12" width="460" height="460" fill="white" stroke="currentColor" stroke-width="3"/><rect x="319" y="27" width="15" height="15" fill="currentColor"/><text x="345" y="42" font-size="22" fill="#222">リーダビリティ</text></g><g class="fragment fade-in research-node n1" data-fragment-index="1"><rect x="350" y="87" width="370" height="370" fill="white" stroke="currentColor" stroke-width="3"/><rect x="364" y="102" width="15" height="15" fill="currentColor"/><text x="390" y="117" font-size="22" fill="#222">日本語学習者</text></g><g class="fragment fade-in research-node n2" data-fragment-index="2"><rect x="395" y="162" width="280" height="280" fill="white" stroke="currentColor" stroke-width="3"/><rect x="409" y="177" width="15" height="15" fill="currentColor"/><text x="435" y="192" font-size="22" fill="#222">母語・文字体系</text></g><g class="fragment fade-in research-node n3" data-fragment-index="3"><rect x="440" y="237" width="190" height="190" fill="white" stroke="currentColor" stroke-width="3"/><rect x="454" y="252" width="15" height="15" fill="currentColor"/><text x="480" y="267" font-size="22" fill="#222">認知的根拠</text></g></svg>
+
+::: {.clean-takeaway .fragment .fade-in fragment-index="4"}
+💡 言語別のリーダビリティ評価から、認知的根拠に基づく対象者母語別のリーダビリティモデルへ。文章特徴と読者属性を統合し、実際の読解行動で予測の妥当性を検証する [@P112; @P114]。
+:::
+
+::: {.notes}
+From language-specific text readability assessment to cognitively grounded, L1-sensitive readability modeling.
+
+文章の言語的特徴と読者の母語・言語的背景を考慮し、実際の読解行動との関係に基づいて日本語リーダビリティを推定するモデルの構築を目指す。
+:::
+
+## III · 研究の位置づけ {.scope-slide}
+
+::::: {.scope-time-chart}
+
+::: {.scope-time-header}
+
+研究の問い
+
+:::
+
+::: {.scope-time-axis}
+
+[1940]{.scope-tick style="left:0.0000%"}
+
+[1960]{.scope-tick style="left:23.2558%"}
+
+[1980]{.scope-tick style="left:46.5116%"}
+
+[2000]{.scope-tick style="left:69.7674%"}
+
+[2026]{.scope-tick style="left:100.0000%"}
+
+:::
+
+:::: {.scope-time-row .research-node .n0 .fragment .fade-in fragment-index="0"}
+
+::: {.scope-time-label}
+
+**📖 従来のARA**
+
+
+
+「この文章はどの程度読みにくいのか？」のような問いを立てる。
+
+:::
+
+::: {.scope-time-track style="--at:9.3023%"}
+
+
+
+[1948]{.scope-time-dot}
+
+
+
+[Flesch]{.scope-time-author}
+
+
+
+:::
+
+::::
+
+:::: {.scope-time-row .research-node .n1 .fragment .fade-in fragment-index="1"}
+
+::: {.scope-time-label}
+
+**👥 学習者向けARA**
+
+
+
+「この文章は学習者にとってどの程度読みにくいのか？」のような問いを立てる。
+
+:::
+
+::: {.scope-time-track style="--at:74.4186%"}
+
+
+
+[2004]{.scope-time-dot}
+
+
+
+[Greenfield]{.scope-time-author}
+
+
+
+:::
+
+::::
+
+:::: {.scope-time-row .research-node .n2 .fragment .fade-in fragment-index="2"}
+
+::: {.scope-time-label}
+
+**🔤 母語別ARA**
+
+
+
+「言語的背景の異なる学習者にとってどの程度読みにくいのか？」のような問いを立てる。
+
+:::
+
+::: {.scope-time-track style="--at:83.7209%"}
+
+
+
+[2012]{.scope-time-dot}
+
+
+
+[Beinborn et al.]{.scope-time-author}
+
+
+
+:::
+
+::::
+
+:::: {.scope-time-row .research-node .n3 .fragment .fade-in fragment-index="3"}
+
+::: {.scope-time-label}
+
+**🧠 認知的根拠に基づく母語別ARAへ**
+
+
+
+「なぜ同じ文章でも読者によって処理負荷が異なるのか。その差をどう予測できるのか？」のような問いを立てる。
+
+:::
+
+::: {.scope-time-track style="--at:90.6977%"}
+
+
+
+[2018]{.scope-time-dot}
+
+
+
+[González-Garduño & Søgaard]{.scope-time-author}
+
+
+
+:::
+
+::::
+
+:::::
+
+
+::: {.clean-takeaway .fragment .fade-in fragment-index="4"}
+💡 文章の難易度推定から学習者・母語の考慮へと問いを具体化する。視線による検証を足がかりに、特徴量の効果が読者間でどう異なるかを検討する [@P114; @P021]。
+:::
+
+::: {.notes}
+1948年のFlesch、2004年のGreenfield、2012年のBeinbornら、2018年のGonzález-GarduñoとSøgaardは代表例である [@P111; @H06; @P112; @P114]。2012年は母語考慮の理論的提案、2018年は視線を統合したARA予測の実証に位置づける。
+:::
+
+## IV · 概念的研究空間 {.scope-slide}
+
+<svg class="research-space staircase-space" viewBox="0 0 1100 600" role="img" aria-label="Conceptual research space" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#222" stroke-width="2"><path d="M190 460H1040l-12 -7m12 7l-12 7 M190 460V50l-7 12m7 -12l7 12 M190 460L65 535l15 -1m-15 1l9 -12"/></g><path d="M190 460H300V365H480V270H660V175H840V80H1020" fill="none" stroke="#222" stroke-width="2.5" stroke-dasharray="7 6"/><g class="research-node n0"><rect x="291" y="356" width="18" height="18" fill="#fff" stroke="#222" stroke-width="2"/><text x="318" y="348" font-size="23" font-weight="500" fill="#222">従来のARA</text></g><g class="research-node n1"><rect x="471" y="261" width="18" height="18" fill="#fff" stroke="#222" stroke-width="2"/><text x="498" y="253" font-size="23" font-weight="500" fill="#222">学習者向けARA</text></g><g class="research-node n2"><rect x="651" y="166" width="18" height="18" fill="#fff" stroke="#222" stroke-width="2"/><text x="678" y="158" font-size="23" font-weight="500" fill="#222">母語別ARA</text></g><g class="research-node n3"><rect x="831" y="71" width="18" height="18" fill="#222" stroke="#222" stroke-width="2"/><text x="858" y="63" font-size="23" font-weight="700" fill="#222">本研究</text></g><g fill="#222" font-size="24" font-weight="600"><text x="1025" y="494" text-anchor="end">読者特性</text><text x="1025" y="520" text-anchor="end" font-size="19" font-weight="400">誰にとって？</text><text transform="translate(125 250) rotate(-90)" text-anchor="middle">認知的根拠</text><text transform="translate(98 250) rotate(-90)" text-anchor="middle" font-size="19" font-weight="400">何によって検証するのか？</text><text x="65" y="565">特徴量空間</text><text x="65" y="589" font-size="19" font-weight="400">何を測れるのか？</text></g></svg>
+
+::: {.clean-takeaway}
+💡 何を測るか、誰にとっての難易度か、何を根拠に検証するか。三つの独立した観点から文献を比較し、母語別モデルに必要な特徴量と検証方法を整理する [@P112; @P114]。
+:::
+
+::: {.notes}
+階段は研究の方向性を示す概念的配置である。三つの問いは独立した分析観点である。
+
+Three organizing questions before the literature review:
+- What can be measured?
+- For whom is difficulty estimated?
+- What validates the estimate?
+:::
+
+
+## IV · 先行研究の整理：Reference Atlas
+
+
+```{ojs}
+//| echo: false
+//| output: false
+locale = "ja"
+```
+
+@@_ATLAS@@
+
+:::: {.review-bridge}
+::: {.bridge-column}
+**特徴量空間**
+
+何を測れるのか？
+
+↓
+
+特徴量の列挙・選択
+:::
+::: {.bridge-column}
+**読者特性**
+
+誰にとっての難易度か？
+
+↓
+
+対象言語・読者群
+:::
+::: {.bridge-column}
+**認知的根拠**
+
+何によって検証するのか？
+
+↓
+
+難易度ラベル・読解行動
+:::
+::::
+
+::: {.clean-takeaway}
+💡 研究目的を三つの観点に分解し、123件の収録文献を英語・中国語・日本語の間で比較する。次の図では、歴史的発展→特徴量の操作化→周辺研究→読者別の検証という順に、本研究の課題を導く。
+:::
+
+## IV · 先行研究の整理①：英語・中国語・日本語ARAの非対称的な発展 {.atlas-plot-slide}
+
+@@_CONTROLS@@
+
+@@_HISTORY@@
+
+## IV · 先行研究の整理②：日本語ARAにおける操作化可能な特徴量空間の拡充 {.atlas-plot-slide}
+
+@@FIG_FEATURES@@
+
+## IV · 先行研究の整理③：サプライザル・表記・ゼロ照応などの特徴量化 {.atlas-plot-slide}
+
+@@_RADIAL@@
+
+## IV · 先行研究の整理④：母語話者・第二言語学習者の読解行動に基づく検証 {.atlas-plot-slide}
+
+@@_MATRIX@@
+
+## IV · なぜこの四つの研究対象か {.scope-slide}
+
+::: {.motivation-grid}
+::: {.motivation-item .fragment .fade-in fragment-index="0"}
+**🧠 サプライザル**
+
+英語の読解行動との対応から、日本語での妥当性を検証する [@P023]。
+:::
+::: {.motivation-item .fragment .fade-in fragment-index="1"}
+**🔤 表記バランス**
+
+修士論文の教材表記ゆれ分析を読解行動の予測へ発展させる [@P097; @P098]。
+:::
+::: {.motivation-item .fragment .fade-in fragment-index="2"}
+**🔗 ゼロ照応**
+
+主語の省略という教育学的知見を計算可能な特徴量へ接続する [@P086; @P010; @S02]。
+:::
+::: {.motivation-item .fragment .fade-in fragment-index="3"}
+**👥 学習者の読解行動**
+
+母語・習熟度・漢字知識と文章特徴の交互作用を検証する [@P113; @P114]。
+:::
+:::
+
+::: {.clean-takeaway .fragment .fade-in fragment-index="4"}
+💡 先行研究と修士論文を出発点に、心理言語学的特徴、表記、暗黙の談話情報を操作化し、学習者の行動データで読者別の妥当性を検証する [@P023; @P086; @P114]。
+:::
+
+::: {.notes}
+サプライザル: 英語の読解行動を基準とした比較では、従来の公式・NLP・商用・LLMによる難易度指標よりも、特にサプライザルが有力であった [@P023]。日本語での分析単位と集約方法を検証する。
+
+表記バランス: 修士論文では漢字圏・非漢字圏学習者向け日本語教材の表記ゆれを計量した。本研究はその発展として、表記選択と文字種構成を読解行動に結びつける。母語の文字体系と単語認識の関連も報告されている [@P097; @P098]。
+
+ゼロ照応: 田中・李の28名の質問紙調査は難しいと指摘された文の特徴として主語の省略を挙げた [@P086]。英語ARAの特徴量選択研究 [@P010] と日本語ゼロ代名詞解析 [@S02] を接続し、暗黙の項の検出、照応先の推定、距離・曖昧性などの計算による操作化を検討する。英語側の該当特徴量名と日本語ARAでの未使用は未確定である。
+
+学習者の読解行動: 母語話者の読み時間だけでは母語・習熟度・漢字知識と特徴量との交互作用を推定できない。学習者のSPRと理解度を収集し、対象読者別の妥当性を検証する [@P113; @P114; @P023]。
+:::
+
+## V · 研究課題と本研究の構成 {.scope-slide}
+
+::::: {.program-map}
+:::: {.program-row .fragment .fade-in fragment-index="0"}
+::: {.program-gap}
+🧠 **認知的妥当性**
+:::
+::: {.program-arrow}
+→
+:::
+::: {.program-study}
+サプライザルと読解行動
+:::
+::::
+
+:::: {.program-row .fragment .fade-in fragment-index="1"}
+::: {.program-gap}
+🔧 **特徴量の操作化**
+:::
+::: {.program-arrow}
+→
+:::
+::: {.program-study}
+表記バランス
+:::
+::::
+
+:::: {.program-row .fragment .fade-in fragment-index="2"}
+::: {.program-gap}
+👥 **読者特性の考慮**
+:::
+::: {.program-arrow}
+→
+:::
+::: {.program-study}
+語彙親密度と学習者データ
+:::
+::::
+
+::: {.program-target .fragment .fade-in fragment-index="3"}
+↓
+
+認知的根拠に基づく対象者母語別の日本語リーダビリティモデル
+:::
+:::::
+
+::: {.clean-takeaway .fragment .fade-in fragment-index="4"}
+💡 三つの研究課題を統合する。母語話者の行動で特徴量の妥当性を検討し、日本語固有の表記特徴を操作化したうえで、学習者データを用いて読者別の効果を検証する [@P097; @P114; @P021]。
+:::
+
+::: {.notes}
+各研究は相互に関連する。母語話者データによる検証から学習者への妥当性を直接結論づけず、対象読者の行動データを用いた検証を目指す。
+:::
+
+## VI · 研究課題1：認知的妥当性 — サプライザルと読み時間からみた日本語リーダビリティの分析 {.scope-slide .task-entry auto-animate=true auto-animate-id="task-1"}
+
+::::: {.task-overview}
+::: {.task-focus-card .selected data-id="task-focus-1"}
+**🧠 サプライザル**
+
+英語の読解行動との対応から、日本語での妥当性を検証する [@P023]。
+:::
+::: {.task-focus-card .inactive}
+**🔤 表記バランス**
+
+修士論文の教材表記ゆれ分析を読解行動の予測へ発展させる [@P097; @P098]。
+:::
+::: {.task-focus-card .inactive}
+**🔗 ゼロ照応**
+
+主語の省略という教育学的知見を計算可能な特徴量へ接続する [@P086; @P010; @S02]。
+:::
+::: {.task-focus-card .inactive}
+**👥 学習者の読解行動**
+
+母語・習熟度・漢字知識と文章特徴の交互作用を検証する [@P113; @P114]。
+:::
+:::::
+
+::: {.clean-takeaway}
+💡 英語で示されたサプライザルの予測力を、日本語の文節という処理単位から検討する。
+:::
+
+## VI · 研究課題1：サプライザルと読解行動 {.scope-slide .task-detail auto-animate=true auto-animate-id="task-1"}
+
+::::: {.task-expanded data-id="task-focus-1"}
+
+::: {.task-frame-label}
+**🧠 サプライザル**
+
+英語の読解行動との対応から、日本語での妥当性を検証する [@P023]。
+:::
+
+::: {.task-concept}
+サプライザル：$s(t_i)=-\log_2 P(t_i\mid t_{<i})$ — 文脈から予測しにくいトークンほど値が大きい。
+:::
+
+::: {.clean-grid}
+::: {.clean-card}
+**実験A：BCCWJ-EyeTrack**
+
+👥 24名 · 新聞記事20篇
+
+文・段落 × 6読み時間指標
+:::
+::: {.clean-card .fragment .fade-in}
+**実験B：BCCWJ-SPR2**
+
+👥 200名 · 教科書37サンプル
+
+小17・中9・高11
+:::
+:::
+
+:::::
+
+::: {.clean-takeaway}
+💡 実験Aでは文・段落の読み時間との対応を、実験Bでは文章単位の学年別分布を検討した。分析単位を変えたときにサプライザルがどの程度有効かを比較する ([王・ホドシチェク 2026](#ref-WangHodoscek2026))。
+:::
+
+::: {.notes}
+原論文では実験Aで3種類の公式と心理言語学指標の相関を比較し、実験Bで文章単位の学年別分布を検討した。母語話者を対象とする。
+:::
+
+## VI · 研究課題1：文節正規化の有効性 {.atlas-plot-slide .task-detail auto-animate=true auto-animate-id="task-1"}
+
+::::: {.task-expanded data-id="task-focus-1"}
+
+::: {.task-frame-label}
+**🧠 サプライザル**
+
+英語の読解行動との対応から、日本語での妥当性を検証する [@P023]。
+:::
+
+![原論文図1のFPTパネルの概算値（小数第1位） ([王・ホドシチェク 2026](#ref-WangHodoscek2026))。](task-plots/task1-fpt-ja.svg){width="94%"}
+
+:::::
+
+::: {.clean-takeaway}
+💡 文節平均サプライザルは文・段落の読み時間との対応が強い。文章単位での有効性には限界があるため、文節という分析単位と集約方法を区別して検討する。[王・ホドシチェク（2026）：図2](https://www.anlp.jp/proceedings/annual_meeting/2026/pdf_dir/Q8-9.pdf#page=4)
+:::
+
+::: {.notes}
+図には原論文の棒から読み取った小数第1位の概算値を用いた。95%信頼区間は原図を参照。実験Bでは平均トークン長と文サプライザルの学年差が比較的大きい傾向が報告された。学年ラベルと成人読み時間の対応には追加検証が必要となる。
+:::
+
+## VI · 研究課題2：表記バランス {.scope-slide .task-entry auto-animate=true auto-animate-id="task-2"}
+
+::::: {.task-overview}
+::: {.task-focus-card .inactive}
+**🧠 サプライザル**
+
+英語の読解行動との対応から、日本語での妥当性を検証する [@P023]。
+:::
+::: {.task-focus-card .selected data-id="task-focus-2"}
+**🔤 表記バランス**
+
+修士論文の教材表記ゆれ分析を読解行動の予測へ発展させる [@P097; @P098]。
+:::
+::: {.task-focus-card .inactive}
+**🔗 ゼロ照応**
+
+主語の省略という教育学的知見を計算可能な特徴量へ接続する [@P086; @P010; @S02]。
+:::
+::: {.task-focus-card .inactive}
+**👥 学習者の読解行動**
+
+母語・習熟度・漢字知識と文章特徴の交互作用を検証する [@P113; @P114]。
+:::
+:::::
+
+::: {.clean-takeaway}
+💡 修士論文の表記ゆれ分析を、表記選択・文字種構成・文節単位の特徴量の設計と行動予測に発展させる。
+:::
+
+## VI · 研究課題2：表記バランス {.atlas-plot-slide .task-detail auto-animate=true auto-animate-id="task-2"}
+
+::::: {.task-expanded data-id="task-focus-2"}
+
+::: {.task-frame-label}
+**🔤 表記バランス**
+
+修士論文の教材表記ゆれ分析を読解行動の予測へ発展させる [@P097; @P098]。
+:::
+
+![例示文節の漢字比率（文字数から計算）。](task-plots/task2-orthography-ja.svg){width="94%"}
+
+:::::
+
+::: {.clean-takeaway}
+💡 同じ文節でも表記によって漢字比率は変わる。教材の表記ゆれ分析を発展させ、文字種の構成だけでなく、語彙項目ごとの表記選択を捉える特徴量を設計する。
+:::
+
+::: {.notes}
+例示した文節の漢字比率は実際の文字数から計算したもの。表記の変更でモデルのトークン化が変わる可能性がある。読解負荷は未検証。
+:::
+
+## VI · 研究課題2：表記と文脈予測可能性 {.atlas-plot-slide .task-detail auto-animate=true auto-animate-id="task-2"}
+
+::::: {.task-expanded data-id="task-focus-2"}
+
+::: {.task-frame-label}
+**🔤 表記バランス**
+
+修士論文の教材表記ゆれ分析を読解行動の予測へ発展させる [@P097; @P098]。
+:::
+
+![理論曲線：$s=-\log_2 p$。](task-plots/task2-surprisal-ja.svg){width="94%"}
+
+:::::
+
+::: {.clean-takeaway}
+💡 文字種比率が同じでも文脈における予測可能性は異なりうる。表記候補のサプライザルを言語単位で比較し、読解行動との関係を検証する。[Kanji-Kana-Surp · デモ](https://huggingface.co/spaces/wxy1101/Kanji-Kana-Surp)
+:::
+
+::: {.notes}
+実装の紹介と研究構想。曲線は確率とサプライザルの数学的関係を示す。品詞・文節単位の指標化と読解行動による検証を今後行う。
+:::
+
+## VI · 研究課題2：トークンから文へ {.atlas-plot-slide .task-detail auto-animate=true auto-animate-id="task-2"}
+
+::::: {.task-expanded data-id="task-focus-2"}
+
+::: {.task-frame-label}
+**🔤 表記バランス**
+
+修士論文の教材表記ゆれ分析を読解行動の予測へ発展させる [@P097; @P098]。
+:::
+
+![](task-plots/task2-units-ja.svg){width="94%"}
+
+:::::
+
+::: {.clean-takeaway}
+💡 モデル・トークン、語彙、文節、文では特徴量の意味が異なる。文字種比率やH/Eを各単位で定義し、文節平均と文全体の計算を区別する。
+:::
+
+::: {.notes}
+分割は説明用。文全体の H/E と文節平均は異なる。実測の文・文書レベルの効果は未検証。
+:::
+
+## VI · 研究課題2：OrthoBalanceの予備検証 {.atlas-plot-slide .he-slide .task-detail auto-animate=true auto-animate-id="task-2"}
+
+::::: {.task-expanded data-id="task-focus-2"}
+
+::: {.task-frame-label}
+**🔤 表記バランス**
+
+修士論文の教材表記ゆれ分析を読解行動の予測へ発展させる [@P097; @P098]。
+:::
+
+::: {.clean-grid .he-formulas}
+::: {.clean-card}
+**H：文字種エントロピー**
+
+$H_b=-\sum_s p_s\log p_s/\log 3$
+:::
+::: {.clean-card}
+**E：期待からの逸脱**
+
+$E_b=D_{\mathrm{JS}}(p_b,q_{\mathrm{reference}})$
+:::
+:::
+
+![](task-plots/task2-he-ja.svg){width="94%"}
+
+:::::
+
+::: {.clean-takeaway}
+💡 文字種の混在（H）と期待分布からの逸脱（E）を分けて定量化する。24名・1,465文節を対象に、11原PNサンプル単位の外側5分割CVで追加的な予測効果を検討する（v0.20）。
+:::
+
+
+::: {.notes}
+四象限は仮想参照分布による例。「けんきゅうはっぴょう」「研究発表」はH=0。「研究はっぴょう」は2文字種混在。Eは仮想期待分布によって変化する。
+:::
+
+## VI · 研究課題2：表記特徴量と切除比較 {.scope-slide .task-detail auto-animate=true auto-animate-id="task-2"}
+
+::::: {.task-expanded data-id="task-focus-2"}
+
+::: {.task-frame-label}
+**🔤 表記バランス**
+
+文字種構成のどの側面が読み行動の予測に寄与するか？
+:::
+
+| 特徴量 | 捉える情報 | 例・定義 |
+|---|---|---|
+| 構造・語彙（P1） | 文節の構造と語彙的条件 | 長さ・頻度など（概念例） |
+| 文字種比率 | 文字種の構成 | 研究はっぴょう：漢字2/7、ひらがな5/7 |
+| 文字種ラン | 同一文字種の連続区間 | 研究｜はっぴょう：2ラン（長さ2・5） |
+| H | 構成の多様性 | 正規化エントロピー：0.545 |
+| E | 期待分布からの逸脱 | JSダイバージェンス：global・POS-head・POS-config |
+
+:::::
+
+::: {.clean-takeaway}
+💡 構造・語彙からなる基準モデルに文字種比率とランを加え、さらにHとEの追加的な予測効果を同じ評価分割で比較する。比率の非線形対照を用いてHの寄与を精査する。
+:::
+
+::: {.notes}
+構造・語彙特徴の具体的な実装列一覧は別途確認する。Eの数値は参照分布を推定して算出する。図の文節は表記候補の説明例。
+:::
+
+## VI · 研究課題2：SPT発生の予測 {.atlas-plot-slide .task-detail auto-animate=true auto-animate-id="task-2"}
+
+::::: {.task-expanded data-id="task-focus-2"}
+
+::: {.task-frame-label}
+**🔤 表記バランス**
+
+修士論文の教材表記ゆれ分析を読解行動の予測へ発展させる [@P097; @P098]。
+:::
+
+![](task-plots/task2-spt-ja.svg){width="94%"}
+
+:::::
+
+::: {.clean-takeaway}
+💡 文字種比率（構成）とラン（同一文字種の連続区間）を統制した上で、多様性を表すHを追加すると、SPT発生のlog lossが0.001353改善した（11原資料中9件）。POS条件付き期待とのずれを表すEの追加効果は今後の検証課題となる。
+:::
+
+::: {.notes}
+P1は構造・語彙的条件、P2は文字種比率（構成）とラン（連続区間）を追加。Hは比率の非線形要約、Eは参照分布とのずれ。原資料平均の探索的95%区間[0.000749, 0.002612]。多重比較未調整。LM surprisal未収録。
+:::
+
+## VI · 研究課題2：自己ペース読み時間の予測 {.atlas-plot-slide .task-detail auto-animate=true auto-animate-id="task-2"}
+
+::::: {.task-expanded data-id="task-focus-2"}
+
+::: {.task-frame-label}
+**🔤 表記バランス**
+
+修士論文の教材表記ゆれ分析を読解行動の予測へ発展させる [@P097; @P098]。
+:::
+
+![](task-plots/task2-self-ja.svg){width="94%"}
+
+:::::
+
+::: {.clean-takeaway}
+💡 SELFの読み時間は文字種の構成比と連続区間によって予測が改善する。多様性（H）・期待からの逸脱（E）の追加効果は確認されず、再読発生と自己ペース読みを分けた検証が必要となる。
+:::
+
+::: {.notes}
+P2のlog RMSEは0.451118。Hは比率の非線形要約。非線形比率対照とsurprisalを含むベースラインが次の検証。文書可読性未検証。
+:::
+
+## VI · 研究課題3：SPRプロジェクト {.scope-slide .task-entry auto-animate=true auto-animate-id="task-3"}
+
+::::: {.task-overview}
+::: {.task-focus-card .inactive}
+**🧠 サプライザル**
+
+英語の読解行動との対応から、日本語での妥当性を検証する [@P023]。
+:::
+::: {.task-focus-card .inactive}
+**🔤 表記バランス**
+
+修士論文の教材表記ゆれ分析を読解行動の予測へ発展させる [@P097; @P098]。
+:::
+::: {.task-focus-card .selected .dual data-id="task-focus-3"}
+**🔗 ゼロ照応**
+
+主語の省略という教育学的知見を計算可能な特徴量へ接続する [@P086; @P010; @S02]。
+
+**👥 学習者の読解行動**
+
+母語・習熟度・漢字知識と文章特徴の交互作用を検証する [@P113; @P114]。
+:::
+:::::
+
+::: {.clean-takeaway}
+💡 母語話者の知見を学習者へ拡張するためにSPRを計画する。ゼロ照応の操作化は、抽出の信頼性を確立した上で検討する。
+:::
+
+## VI · 研究課題3：SPRプロジェクト {#spr-project .scope-slide .task-detail auto-animate=true auto-animate-id="task-3"}
+
+::::: {.task-expanded data-id="task-focus-3"}
+
+::: {.task-frame-label .dual}
+**🔗 ゼロ照応**
+
+主語の省略という教育学的知見を計算可能な特徴量へ接続する [@P086; @P010; @S02]。
+
+**👥 学習者の読解行動**
+
+母語・習熟度・漢字知識と文章特徴の交互作用を検証する [@P113; @P114]。
+:::
+
+::: {.scope-example}
+自己ペース読文（Self-paced reading）
+:::
+
+::: {.spr-sequence}
+[明日は]{.spr-unit} [大学で]{.spr-unit .fragment .fade-in fragment-index="0"} [研究発表を]{.spr-unit .fragment .fade-in fragment-index="1"} [行う。]{.spr-unit .fragment .fade-in fragment-index="2"}
+:::
+
+::: {.clean-grid}
+::: {.clean-card}
+👥 母語・習熟度・漢字知識
+:::
+::: {.clean-card}
+⏱️ 文節ごとの読み時間
+:::
+:::
+
+:::::
+
+::: {.clean-takeaway}
+💡 母語・習熟度・漢字知識を考慮し、文章特徴との交互作用を文節ごとの読み時間から検証する。母語話者の結果を学習者へ一般化できるかを調べるための実験構想である。
+:::
+
+::: {.notes}
+提示例は計画中の実験手続きを示す概念図である。理解度課題も検討する。語彙親密度は読者別の説明変数候補として保持する。対象者の募集・実験実施・データ取得は未確認。
+:::
+
+## VII · 結論と限界 {.scope-slide}
+
+::: {.conclusion-grid}
+::: {.conclusion-side}
+**得られた知見**
+
+- 文・段落の読み時間には文節平均サプライザルが有力
+- 文字種比率（構成）・ラン（同一文字種の連続）はSPT・SELF予測に寄与
+- H（文字種の多様性）の小幅な追加利得はSPT発生で確認
+:::
+::: {.conclusion-side}
+**残された課題**
+
+- 文書単位の難易度・理解度への一般化
+- E（期待分布からの逸脱）・ゼロ照応の操作化、非線形比率とサプライザルを含む対照モデル
+- 母語・習熟度別の学習者行動による検証
+:::
+:::
+
+::: {.clean-takeaway}
+💡 日本語固有の特徴量を計算可能な形にし、対象読者の読解行動で検証することで、母語別リーダビリティモデルの構築につなげる。
+:::
+
+## 参考文献 {.scrollable}
+
+::: {#refs}
+:::

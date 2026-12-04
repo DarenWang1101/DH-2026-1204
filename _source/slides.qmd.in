@@ -1,0 +1,1106 @@
+---
+title: "L1-Sensitive Japanese Readability Modeling"
+subtitle: "From language-specific text readability assessment to cognitively grounded, L1-sensitive readability modeling"
+lang: en
+author: "王　簫影"
+date: "2026-12-04"
+date-format: "YYYY-MM-DD"
+bibliography: references.bib
+nocite: |
+  @WangHodoscek2026
+csl: atlas-author-date.csl
+link-citations: true
+reference-section-title: References
+format:
+  revealjs:
+    theme: [white, atlas.scss]
+    width: 1600
+    height: 1000
+    slide-number: true
+    transition: fade
+    transition-speed: fast
+    controls: true
+    hash: true
+    embed-resources: true
+    include-after-body: global-controls.html
+    center: false
+    smaller: true
+    margin: 0.035
+    fig-cap-location: bottom
+---
+
+## I · Research interest ①: readability {.scope-slide .early-scope}
+
+::::: {.scope-time-chart}
+
+::: {.scope-time-header}
+
+Research questions
+
+:::
+
+::: {.scope-time-axis}
+
+[1940]{.scope-tick style="left:0.0000%"}
+
+[1960]{.scope-tick style="left:23.2558%"}
+
+[1980]{.scope-tick style="left:46.5116%"}
+
+[2000]{.scope-tick style="left:69.7674%"}
+
+[2026]{.scope-tick style="left:100.0000%"}
+
+:::
+
+:::: {.scope-time-row .research-node .n0 .fragment .fade-in fragment-index="0"}
+
+::: {.scope-time-label}
+
+**📖 Traditional ARA**
+
+
+
+… asks a question like: How difficult is this text?
+
+:::
+
+::: {.scope-time-track style="--at:9.3023%"}
+
+
+
+[1948]{.scope-time-dot}
+
+
+
+[Flesch]{.scope-time-author}
+
+
+
+:::
+
+::::
+
+:::::
+
+
+:::: {.scope-insights}
+::: {.scope-insight .fragment .fade-in fragment-index="0"}
+💡 Estimate difficulty using measurable text properties, such as word and sentence length [@P111].
+:::
+
+::: {.scope-insight .scope-reserved}
+&nbsp;
+:::
+
+::: {.scope-insight .scope-reserved}
+&nbsp;
+:::
+::::
+
+::: {.notes}
+Dates identify representative publications; the research scopes overlap.
+
+Readability / リーダビリティ
+
+How difficult is this text?
+
+Readability concerns how difficult a text is to read and understand. Automatic readability assessment (ARA) estimates that difficulty computationally.
+:::
+
+## I · Research interest ②: Japanese learners {.scope-slide .early-scope}
+
+::::: {.scope-time-chart}
+
+::: {.scope-time-header}
+
+Research questions
+
+:::
+
+::: {.scope-time-axis}
+
+[1940]{.scope-tick style="left:0.0000%"}
+
+[1960]{.scope-tick style="left:23.2558%"}
+
+[1980]{.scope-tick style="left:46.5116%"}
+
+[2000]{.scope-tick style="left:69.7674%"}
+
+[2026]{.scope-tick style="left:100.0000%"}
+
+:::
+
+:::: {.scope-time-row .research-node .n0}
+
+::: {.scope-time-label}
+
+**📖 Traditional ARA**
+
+
+
+… asks a question like: How difficult is this text?
+
+:::
+
+::: {.scope-time-track style="--at:9.3023%"}
+
+
+
+[1948]{.scope-time-dot}
+
+
+
+[Flesch]{.scope-time-author}
+
+
+
+:::
+
+::::
+
+:::: {.scope-time-row .research-node .n1 .fragment .fade-in fragment-index="0"}
+
+::: {.scope-time-label}
+
+**👥 L2-oriented ARA**
+
+
+
+… asks a question like: How difficult is this text for language learners?
+
+:::
+
+::: {.scope-time-track style="--at:74.4186%"}
+
+
+
+[2004]{.scope-time-dot}
+
+
+
+[Greenfield]{.scope-time-author}
+
+
+
+:::
+
+::::
+
+:::::
+
+
+:::: {.scope-insights}
+::: {.scope-insight}
+💡 Estimate difficulty using measurable text properties, such as word and sentence length [@P111].
+:::
+
+::: {.scope-insight .fragment .fade-in fragment-index="0"}
+💡 Proficiency can change difficulty; examine predictors and assessment criteria suited to language learners [@H06; @P089].
+:::
+
+::: {.scope-insight .scope-reserved}
+&nbsp;
+:::
+::::
+
+::: {.notes}
+Readability → **Japanese learners**
+
+How difficult is this text for language learners?
+
+Even when two texts share similar linguistic properties, processing demands may differ according to learner proficiency. Prior work has explored learner-sensitive assessment [@P112; @P113].
+:::
+
+## I · Research interest ③: L1 background and orthography {.scope-slide .early-scope}
+
+::::: {.scope-time-chart}
+
+::: {.scope-time-header}
+
+Research questions
+
+:::
+
+::: {.scope-time-axis}
+
+[1940]{.scope-tick style="left:0.0000%"}
+
+[1960]{.scope-tick style="left:23.2558%"}
+
+[1980]{.scope-tick style="left:46.5116%"}
+
+[2000]{.scope-tick style="left:69.7674%"}
+
+[2026]{.scope-tick style="left:100.0000%"}
+
+:::
+
+:::: {.scope-time-row .research-node .n0}
+
+::: {.scope-time-label}
+
+**📖 Traditional ARA**
+
+
+
+… asks a question like: How difficult is this text?
+
+:::
+
+::: {.scope-time-track style="--at:9.3023%"}
+
+
+
+[1948]{.scope-time-dot}
+
+
+
+[Flesch]{.scope-time-author}
+
+
+
+:::
+
+::::
+
+:::: {.scope-time-row .research-node .n1}
+
+::: {.scope-time-label}
+
+**👥 L2-oriented ARA**
+
+
+
+… asks a question like: How difficult is this text for language learners?
+
+:::
+
+::: {.scope-time-track style="--at:74.4186%"}
+
+
+
+[2004]{.scope-time-dot}
+
+
+
+[Greenfield]{.scope-time-author}
+
+
+
+:::
+
+::::
+
+:::: {.scope-time-row .research-node .n2 .fragment .fade-in fragment-index="0"}
+
+::: {.scope-time-label}
+
+**🔤 L1-sensitive ARA**
+
+
+
+… asks a question like: How difficult is this text for learners with different linguistic backgrounds?
+
+:::
+
+::: {.scope-time-track style="--at:83.7209%"}
+
+
+
+[2012]{.scope-time-dot}
+
+
+
+[Beinborn et al.]{.scope-time-author}
+
+
+
+:::
+
+::::
+
+:::::
+
+
+:::: {.scope-insights}
+::: {.scope-insight}
+💡 Estimate difficulty using measurable text properties, such as word and sentence length [@P111].
+:::
+
+::: {.scope-insight}
+💡 Proficiency can change difficulty; examine predictors and assessment criteria suited to language learners [@H06; @P089].
+:::
+
+::: {.scope-insight .fragment .fade-in fragment-index="0"}
+💡 Account for L1 and script experience to test reader-background effects separately from proficiency [@P112; @P097].
+:::
+::::
+
+::: {.notes}
+Readability → Japanese learners → **L1 background / orthography**
+
+How difficult is this text for learners with different linguistic backgrounds?
+
+A useful starting point is the distinction between kanji-based and non-kanji-based backgrounds, while still distinguishing L1, proficiency, and actual kanji knowledge.
+:::
+
+## I · Problem setting: same text, different readers {.scope-slide}
+
+::: {.reader-contrast}
+::: {.contrast-text}
+**Same bunsetsu, alternative spellings**
+
+[明日は]{.contrast-focus}大学で研究発表を行う。
+
+[あしたは]{.contrast-focus}大学で研究発表を行う。
+:::
+::: {.contrast-questions}
+::: {.contrast-row .fragment .fade-in fragment-index="0"}
+**👤 Native Japanese reader**
+
+Which spelling fits the context?
+:::
+::: {.contrast-row .fragment .fade-in fragment-index="1"}
+**👤 Learner familiar with kanji**
+
+Does kanji knowledge support recognition?
+:::
+::: {.contrast-row .fragment .fade-in fragment-index="2"}
+**👤 Learner less familiar with kanji**
+
+Does kana spelling alter processing effort?
+:::
+:::
+:::
+
+::: {.clean-takeaway .fragment .fade-in fragment-index="3"}
+💡 The same text may impose different demands depending on lexical knowledge, proficiency and script experience. Separating text properties from reader characteristics is the starting point for an L1-sensitive model [@P097; @P114].
+:::
+
+::: {.notes}
+The two variants hold meaning and surrounding text constant for illustration. The questions motivate hypotheses for subsequent reader-specific testing.
+:::
+
+## II · Research objective {.scope-slide}
+
+<svg class="nested-scope" viewBox="0 0 1050 485" role="img" aria-label="Nested research scopes" xmlns="http://www.w3.org/2000/svg"><g class="fragment fade-in research-node n0" data-fragment-index="0"><rect x="305" y="12" width="460" height="460" fill="white" stroke="currentColor" stroke-width="3"/><rect x="319" y="27" width="15" height="15" fill="currentColor"/><text x="345" y="42" font-size="22" fill="#222">Readability</text></g><g class="fragment fade-in research-node n1" data-fragment-index="1"><rect x="350" y="87" width="370" height="370" fill="white" stroke="currentColor" stroke-width="3"/><rect x="364" y="102" width="15" height="15" fill="currentColor"/><text x="390" y="117" font-size="22" fill="#222">Japanese learners</text></g><g class="fragment fade-in research-node n2" data-fragment-index="2"><rect x="395" y="162" width="280" height="280" fill="white" stroke="currentColor" stroke-width="3"/><rect x="409" y="177" width="15" height="15" fill="currentColor"/><text x="435" y="192" font-size="22" fill="#222">L1 & orthography</text></g><g class="fragment fade-in research-node n3" data-fragment-index="3"><rect x="440" y="237" width="190" height="190" fill="white" stroke="currentColor" stroke-width="3"/><rect x="454" y="252" width="15" height="15" fill="currentColor"/><text x="480" y="267" font-size="15" fill="#222">Cognitive grounding</text></g></svg>
+
+::: {.clean-takeaway .fragment .fade-in fragment-index="4"}
+💡 Extend language-specific readability assessment to cognitively grounded, L1-sensitive modeling: combine text predictors with reader characteristics and validate predictions against observed reading behavior [@P112; @P114].
+:::
+
+::: {.notes}
+The aim is to extend conventional language-specific assessment toward a cognitively grounded model that accounts for L1 background and linguistic experience.
+:::
+
+## III · Research positioning {.scope-slide}
+
+::::: {.scope-time-chart}
+
+::: {.scope-time-header}
+
+Research questions
+
+:::
+
+::: {.scope-time-axis}
+
+[1940]{.scope-tick style="left:0.0000%"}
+
+[1960]{.scope-tick style="left:23.2558%"}
+
+[1980]{.scope-tick style="left:46.5116%"}
+
+[2000]{.scope-tick style="left:69.7674%"}
+
+[2026]{.scope-tick style="left:100.0000%"}
+
+:::
+
+:::: {.scope-time-row .research-node .n0 .fragment .fade-in fragment-index="0"}
+
+::: {.scope-time-label}
+
+**📖 Traditional ARA**
+
+
+
+… asks a question like: How difficult is this text?
+
+:::
+
+::: {.scope-time-track style="--at:9.3023%"}
+
+
+
+[1948]{.scope-time-dot}
+
+
+
+[Flesch]{.scope-time-author}
+
+
+
+:::
+
+::::
+
+:::: {.scope-time-row .research-node .n1 .fragment .fade-in fragment-index="1"}
+
+::: {.scope-time-label}
+
+**👥 L2-oriented ARA**
+
+
+
+… asks a question like: How difficult is this text for language learners?
+
+:::
+
+::: {.scope-time-track style="--at:74.4186%"}
+
+
+
+[2004]{.scope-time-dot}
+
+
+
+[Greenfield]{.scope-time-author}
+
+
+
+:::
+
+::::
+
+:::: {.scope-time-row .research-node .n2 .fragment .fade-in fragment-index="2"}
+
+::: {.scope-time-label}
+
+**🔤 L1-sensitive ARA**
+
+
+
+… asks a question like: How difficult is this text for learners with different linguistic backgrounds?
+
+:::
+
+::: {.scope-time-track style="--at:83.7209%"}
+
+
+
+[2012]{.scope-time-dot}
+
+
+
+[Beinborn et al.]{.scope-time-author}
+
+
+
+:::
+
+::::
+
+:::: {.scope-time-row .research-node .n3 .fragment .fade-in fragment-index="3"}
+
+::: {.scope-time-label}
+
+**🧠 Toward cognitively grounded L1-sensitive ARA**
+
+
+
+… asks a question like: Why does the same text impose different processing demands on different readers, and how can we predict them?
+
+:::
+
+::: {.scope-time-track style="--at:90.6977%"}
+
+
+
+[2018]{.scope-time-dot}
+
+
+
+[González-Garduño & Søgaard]{.scope-time-author}
+
+
+
+:::
+
+::::
+
+:::::
+
+
+::: {.clean-takeaway .fragment .fade-in fragment-index="4"}
+💡 The questions expand from text difficulty to learner and L1 differences. Gaze-based research supplies a cognitive foundation for investigating how predictor effects vary across readers [@P114; @P021].
+:::
+
+::: {.notes}
+Flesch (1948), Greenfield (2004), Beinborn et al. (2012), and González-Garduño and Søgaard (2018) are selected landmarks [@P111; @H06; @P112; @P114]. The 2012 milestone proposes L1-sensitive assessment; the 2018 milestone demonstrates behavioral integration. Earlier research on orthographic transfer, e.g. Chikamatsu (1996), runs in parallel [@P097].
+:::
+
+## IV · Conceptual research space {.scope-slide}
+
+<svg class="research-space staircase-space" viewBox="0 0 1100 600" role="img" aria-label="Conceptual research space" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#222" stroke-width="2"><path d="M190 460H1040l-12 -7m12 7l-12 7 M190 460V50l-7 12m7 -12l7 12 M190 460L65 535l15 -1m-15 1l9 -12"/></g><path d="M190 460H300V365H480V270H660V175H840V80H1020" fill="none" stroke="#222" stroke-width="2.5" stroke-dasharray="7 6"/><g class="research-node n0"><rect x="291" y="356" width="18" height="18" fill="#fff" stroke="#222" stroke-width="2"/><text x="318" y="348" font-size="23" font-weight="500" fill="#222">Traditional ARA</text></g><g class="research-node n1"><rect x="471" y="261" width="18" height="18" fill="#fff" stroke="#222" stroke-width="2"/><text x="498" y="253" font-size="23" font-weight="500" fill="#222">L2-oriented ARA</text></g><g class="research-node n2"><rect x="651" y="166" width="18" height="18" fill="#fff" stroke="#222" stroke-width="2"/><text x="678" y="158" font-size="23" font-weight="500" fill="#222">L1-sensitive ARA</text></g><g class="research-node n3"><rect x="831" y="71" width="18" height="18" fill="#222" stroke="#222" stroke-width="2"/><text x="858" y="63" font-size="23" font-weight="700" fill="#222">Research objective</text></g><g fill="#222" font-size="24" font-weight="600"><text x="1025" y="494" text-anchor="end">Reader specificity</text><text x="1025" y="520" text-anchor="end" font-size="19" font-weight="400">For whom?</text><text transform="translate(125 250) rotate(-90)" text-anchor="middle">Cognitive grounding</text><text transform="translate(98 250) rotate(-90)" text-anchor="middle" font-size="19" font-weight="400">Validated against what?</text><text x="65" y="565">Feature space</text><text x="65" y="589" font-size="19" font-weight="400">What can be measured?</text></g></svg>
+
+::: {.clean-takeaway}
+💡 What can be measured, for whom, and against what evidence? Comparing these independent dimensions identifies the features and validation strategies needed for an L1-sensitive model [@P112; @P114].
+:::
+
+::: {.notes}
+The staircase depicts the conceptual direction of research. The three axes are independent analytical questions.
+
+These three questions organize the literature review before the interactive figures are introduced.
+:::
+
+
+## IV · Mapping prior work: Reference Atlas
+
+
+```{ojs}
+//| echo: false
+//| output: false
+locale = "en"
+```
+
+@@_ATLAS@@
+
+:::: {.review-bridge}
+::: {.bridge-column}
+**Feature space**
+
+What can be measured?
+
+↓
+
+Feature enumeration and selection
+:::
+::: {.bridge-column}
+**Reader specificity**
+
+For whom?
+
+↓
+
+Target languages and reader groups
+:::
+::: {.bridge-column}
+**Cognitive grounding**
+
+Validated against what?
+
+↓
+
+Difficulty labels and reading behavior
+:::
+::::
+
+::: {.clean-takeaway}
+💡 Translate the three conceptual axes into a common coding scheme for the 123 collected references. The next four views trace historical development, feature operationalization, adjacent research, and reader-specific validation.
+:::
+
+## IV · Literature evidence ①: asymmetric development across English, Chinese, and Japanese ARA {.atlas-plot-slide}
+
+@@_CONTROLS@@
+
+@@_HISTORY@@
+
+## IV · Literature evidence ②: expanding the operationalizable feature space in Japanese ARA {.atlas-plot-slide}
+
+@@FIG_FEATURES@@
+
+## IV · Literature evidence ③: operationalizing surprisal, orthography, and zero anaphora {.atlas-plot-slide}
+
+@@_RADIAL@@
+
+## IV · Literature evidence ④: validating readability with L1 and L2 reading behavior {.atlas-plot-slide}
+
+@@_MATRIX@@
+
+## IV · Why these four research targets? {.scope-slide}
+
+::: {.motivation-grid}
+::: {.motivation-item .fragment .fade-in fragment-index="0"}
+**🧠 Surprisal**
+
+Test Japanese cognitive validity following English behavioral evidence [@P023].
+:::
+::: {.motivation-item .fragment .fade-in fragment-index="1"}
+**🔤 Orthographic balance**
+
+Extend master’s textbook orthography analysis to reading behavior [@P097; @P098].
+:::
+::: {.motivation-item .fragment .fade-in fragment-index="2"}
+**🔗 Zero anaphora**
+
+Operationalize implicit arguments motivated by learner judgments and NLP [@P086; @P010; @S02].
+:::
+::: {.motivation-item .fragment .fade-in fragment-index="3"}
+**👥 Learner behavior**
+
+Collect learner behavior to estimate interactions with reader characteristics [@P113; @P114].
+:::
+:::
+
+::: {.clean-takeaway .fragment .fade-in fragment-index="4"}
+💡 Prior research and the master’s textbook analysis motivate operationalizing cognitive, orthographic and implicit discourse features, then testing their reader-specific validity with learner behavior [@P023; @P086; @P114].
+:::
+
+::: {.notes}
+Surprisal: In English adult reading, surprisal was particularly useful relative to the evaluated traditional, NLP, commercial and LLM readability scores [@P023]. This motivates testing Japanese linguistic units and aggregation methods.
+
+Orthographic balance: My master’s thesis quantified orthographic variation in Japanese textbooks intended for learners with kanji-based and non-kanji-based backgrounds. The dissertation extends that corpus analysis to reading behavior; L1 orthography is relevant to Japanese word recognition [@P097; @P098].
+
+Zero anaphora: Tanaka and Lee’s questionnaire of 28 learners identified subject omission among the properties of difficult sentences [@P086]. English feature selection [@P010] and Japanese zero-pronoun resolution [@S02] motivate testing the operationalizability of implicit arguments, antecedent distance and ambiguity. The exact English feature name and absence from Japanese ARA are not established.
+
+Learner behavior: Native reading data alone cannot identify interactions with learner L1, proficiency and kanji knowledge. Collect learner SPR and comprehension measures to validate predictions for the intended readers [@P113; @P114; @P023].
+:::
+
+## V · Research gaps and dissertation program {.scope-slide}
+
+::::: {.program-map}
+:::: {.program-row .fragment .fade-in fragment-index="0"}
+::: {.program-gap}
+🧠 **Cognitive validity**
+:::
+::: {.program-arrow}
+→
+:::
+::: {.program-study}
+Surprisal and reading behavior
+:::
+::::
+
+:::: {.program-row .fragment .fade-in fragment-index="1"}
+::: {.program-gap}
+🔧 **Feature operationalization**
+:::
+::: {.program-arrow}
+→
+:::
+::: {.program-study}
+Orthographic balance
+:::
+::::
+
+:::: {.program-row .fragment .fade-in fragment-index="2"}
+::: {.program-gap}
+👥 **Reader specificity**
+:::
+::: {.program-arrow}
+→
+:::
+::: {.program-study}
+Lexical familiarity and learner data
+:::
+::::
+
+::: {.program-target .fragment .fade-in fragment-index="3"}
+↓
+
+Cognitively grounded, L1-sensitive Japanese readability modeling
+:::
+:::::
+
+::: {.clean-takeaway .fragment .fade-in fragment-index="4"}
+💡 The three tasks converge: validate predictors with native-reader behavior, operationalize Japanese-specific orthography, and collect learner data to test reader-dependent effects [@P097; @P114; @P021].
+:::
+
+::: {.notes}
+The studies are complementary. Native-reader evidence does not establish validity for learners; cross-reader validation requires appropriate behavioral data.
+:::
+
+## VI · Research task 1: surprisal and reading behavior {.scope-slide .task-entry auto-animate=true auto-animate-id="task-1"}
+
+::::: {.task-overview}
+::: {.task-focus-card .selected data-id="task-focus-1"}
+**🧠 Surprisal**
+
+Test Japanese cognitive validity following English behavioral evidence [@P023].
+:::
+::: {.task-focus-card .inactive}
+**🔤 Orthographic balance**
+
+Extend master’s textbook orthography analysis to reading behavior [@P097; @P098].
+:::
+::: {.task-focus-card .inactive}
+**🔗 Zero anaphora**
+
+Operationalize implicit arguments motivated by learner judgments and NLP [@P086; @P010; @S02].
+:::
+::: {.task-focus-card .inactive}
+**👥 Learner behavior**
+
+Collect learner behavior to estimate interactions with reader characteristics [@P113; @P114].
+:::
+:::::
+
+::: {.clean-takeaway}
+💡 Test the predictive value of surprisal in Japanese using bunsetsu as a candidate processing unit.
+:::
+
+## VI · Research task 1: surprisal and reading behavior {.scope-slide .task-detail auto-animate=true auto-animate-id="task-1"}
+
+::::: {.task-expanded data-id="task-focus-1"}
+
+::: {.task-frame-label}
+**🧠 Surprisal**
+
+Test Japanese cognitive validity following English behavioral evidence [@P023].
+:::
+
+::: {.task-concept}
+Surprisal: $s(t_i)=-\log_2 P(t_i\mid t_{<i})$ — less predictable tokens have higher surprisal.
+:::
+
+::: {.clean-grid}
+::: {.clean-card}
+**Experiment A: BCCWJ-EyeTrack**
+
+👥 24 readers · 20 news articles
+
+Sentences/screens × six reading measures
+:::
+::: {.clean-card .fragment .fade-in}
+**Experiment B: BCCWJ-SPR2**
+
+👥 200 readers · 37 textbook samples
+
+17 elementary · 9 junior high · 11 high school
+:::
+:::
+
+:::::
+
+::: {.clean-takeaway}
+💡 Experiment A compares predictors with sentence- and paragraph-level reading times; Experiment B examines document-level distributions across textbook grades. Together they investigate how normalization and aggregation affect the usefulness of surprisal ([Wang and Hodoscek 2026](#ref-WangHodoscek2026)).
+:::
+
+::: {.notes}
+Experiment A compared conventional and psycholinguistic indices; experiment B examined their document-level distributions across textbook grades.
+:::
+
+## VI · Research task 1: bunsetsu normalization {.atlas-plot-slide .task-detail auto-animate=true auto-animate-id="task-1"}
+
+::::: {.task-expanded data-id="task-focus-1"}
+
+::: {.task-frame-label}
+**🧠 Surprisal**
+
+Test Japanese cognitive validity following English behavioral evidence [@P023].
+:::
+
+![Approximate first-pass-time correlations from published Fig. 1, rounded to one decimal ([Wang and Hodoscek 2026](#ref-WangHodoscek2026)).](task-plots/task1-fpt-en.svg){width="94%"}
+
+:::::
+
+::: {.clean-takeaway}
+💡 Mean bunsetsu surprisal corresponds well to sentence- and paragraph-level reading times. Its weaker document-level performance motivates separating the choice of processing unit from the choice of aggregation method. [Wang and Hodoscek (2026): Fig. 2](https://www.anlp.jp/proceedings/annual_meeting/2026/pdf_dir/Q8-9.pdf#page=4)
+:::
+
+::: {.notes}
+The bars approximate the published figure to one decimal place; consult the original figure for exact values and confidence intervals. Experiment B suggests stronger grade-related differentiation for mean token length and sentence surprisal than bunsetsu-normalized surprisal. Adult reading times do not simply follow grade labels.
+:::
+
+## VI · Research task 2: orthographic balance {.scope-slide .task-entry auto-animate=true auto-animate-id="task-2"}
+
+::::: {.task-overview}
+::: {.task-focus-card .inactive}
+**🧠 Surprisal**
+
+Test Japanese cognitive validity following English behavioral evidence [@P023].
+:::
+::: {.task-focus-card .selected data-id="task-focus-2"}
+**🔤 Orthographic balance**
+
+Extend master’s textbook orthography analysis to reading behavior [@P097; @P098].
+:::
+::: {.task-focus-card .inactive}
+**🔗 Zero anaphora**
+
+Operationalize implicit arguments motivated by learner judgments and NLP [@P086; @P010; @S02].
+:::
+::: {.task-focus-card .inactive}
+**👥 Learner behavior**
+
+Collect learner behavior to estimate interactions with reader characteristics [@P113; @P114].
+:::
+:::::
+
+::: {.clean-takeaway}
+💡 Extend the textbook analysis of spelling variation to bunsetsu-level orthographic features and behavioral prediction.
+:::
+
+## VI · Research task 2: orthographic balance {.atlas-plot-slide .task-detail auto-animate=true auto-animate-id="task-2"}
+
+::::: {.task-expanded data-id="task-focus-2"}
+
+::: {.task-frame-label}
+**🔤 Orthographic balance**
+
+Extend master’s textbook orthography analysis to reading behavior [@P097; @P098].
+:::
+
+![Illustrative bunsetsu kanji ratios computed directly from character counts.](task-plots/task2-orthography-en.svg){width="94%"}
+
+:::::
+
+::: {.clean-takeaway}
+💡 Alternative spellings of a bunsetsu can change its kanji ratio. Extend the textbook analysis of orthographic variation by operationalizing lexical spelling choices, rather than relying only on global script proportions.
+:::
+
+::: {.notes}
+The ratios are calculated from illustrative strings, not model estimates or behavioral measurements. Alternative spellings may tokenize differently.
+:::
+
+## VI · Research task 2: orthography and contextual predictability {.atlas-plot-slide .task-detail auto-animate=true auto-animate-id="task-2"}
+
+::::: {.task-expanded data-id="task-focus-2"}
+
+::: {.task-frame-label}
+**🔤 Orthographic balance**
+
+Extend master’s textbook orthography analysis to reading behavior [@P097; @P098].
+:::
+
+![Theoretical curve: $s=-\log_2 p$.](task-plots/task2-surprisal-en.svg){width="94%"}
+
+:::::
+
+::: {.clean-takeaway}
+💡 Identical script proportions need not imply identical contextual predictability. Compare surprisal across aligned linguistic units and test its relationship with reading behavior. [Kanji-Kana-Surp · demo](https://huggingface.co/spaces/wxy1101/Kanji-Kana-Surp)
+:::
+
+::: {.notes}
+The curve illustrates the mathematical definition, not inference from the demo or reader-group results. POS- and bunsetsu-conditioned metrics and behavioral validation are future research.
+:::
+
+## VI · Research task 2: from token to sentence {.atlas-plot-slide .task-detail auto-animate=true auto-animate-id="task-2"}
+
+::::: {.task-expanded data-id="task-focus-2"}
+
+::: {.task-frame-label}
+**🔤 Orthographic balance**
+
+Extend master’s textbook orthography analysis to reading behavior [@P097; @P098].
+:::
+
+![](task-plots/task2-units-en.svg){width="94%"}
+
+:::::
+
+::: {.clean-takeaway}
+💡 Tokens, lexical units, bunsetsu and sentences capture different properties. Define orthographic features at each level and distinguish sentence-wide H/E from averages over bunsetsu.
+:::
+
+::: {.notes}
+Illustrative boundaries; sentence-level H/E and averages of bunsetsu H/E differ. Sentence/document validation is pending.
+:::
+
+## VI · Research task 2: OrthoBalance pilot {.atlas-plot-slide .he-slide .task-detail auto-animate=true auto-animate-id="task-2"}
+
+::::: {.task-expanded data-id="task-focus-2"}
+
+::: {.task-frame-label}
+**🔤 Orthographic balance**
+
+Extend master’s textbook orthography analysis to reading behavior [@P097; @P098].
+:::
+
+::: {.clean-grid .he-formulas}
+::: {.clean-card}
+**H: script entropy**
+
+$H_b=-\sum_s p_s\log p_s/\log 3$
+:::
+::: {.clean-card}
+**E: deviation from expectation**
+
+$E_b=D_{\mathrm{JS}}(p_b,q_{\mathrm{reference}})$
+:::
+:::
+
+![](task-plots/task2-he-en.svg){width="94%"}
+
+:::::
+
+::: {.clean-takeaway}
+💡 Separate script diversity (H) from deviation from expected composition (E). The pilot tests incremental prediction with 24 readers and 1,465 bunsetsu, using outer five-fold CV grouped by 11 original PN samples (v0.20).
+:::
+
+
+::: {.notes}
+The examples use hypothetical expected distributions. Both けんきゅうはっぴょう and 研究発表 have H=0; 研究はっぴょう mixes two scripts (H≈0.545). E depends on the reference distribution.
+:::
+
+## VI · Task 2: Orthographic predictors and ablation {.scope-slide .task-detail auto-animate=true auto-animate-id="task-2"}
+
+::::: {.task-expanded data-id="task-focus-2"}
+
+::: {.task-frame-label}
+**🔤 Orthographic balance**
+
+Which aspects of script composition contribute to behavioral prediction?
+:::
+
+| Predictor | Information | Example / definition |
+|---|---|---|
+| Structure + lexicon (P1) | Structural and lexical conditions | Length, frequency (illustrative) |
+| Script ratios | Composition | 研究はっぴょう: 2/7 kanji, 5/7 hiragana |
+| Script runs | Contiguous same-script spans | 研究｜はっぴょう: 2 runs (lengths 2, 5) |
+| H | Composition diversity | Normalized entropy: 0.545 |
+| E | Expectation deviation | JS divergence: global, POS-head, POS-config |
+
+:::::
+
+::: {.clean-takeaway}
+💡 Add script composition and runs to the structural–lexical baseline, then test incremental H and E on identical evaluation splits. A nonlinear ratio baseline helps establish the contribution of entropy.
+:::
+
+::: {.notes}
+The exact implemented structural and lexical columns require confirmation. E requires an estimated reference distribution. The bunsetsu illustrates alternative spellings.
+:::
+
+## VI · Research task 2: predicting SPT occurrence {.atlas-plot-slide .task-detail auto-animate=true auto-animate-id="task-2"}
+
+::::: {.task-expanded data-id="task-focus-2"}
+
+::: {.task-frame-label}
+**🔤 Orthographic balance**
+
+Extend master’s textbook orthography analysis to reading behavior [@P097; @P098].
+:::
+
+![](task-plots/task2-spt-en.svg){width="94%"}
+
+:::::
+
+::: {.clean-takeaway}
+💡 Adding script entropy (H) to a baseline containing script composition and contiguous same-script sequences reduces SPT occurrence log loss by 0.001353, improving 9 of 11 original sources. POS-conditioned E adds no gain; comparison with nonlinear ratio baselines is the next test (v0.20).
+:::
+
+::: {.notes}
+P1: structural and lexical predictors; P2 adds script ratios (composition) and runs (contiguous same-script sequences). H summarizes composition nonlinearly; E measures reference-distribution divergence. Exploratory source-mean 95% interval [0.000749, 0.002612], unadjusted; LM surprisal is absent.
+:::
+
+## VI · Research task 2: predicting self-paced reading time {.atlas-plot-slide .task-detail auto-animate=true auto-animate-id="task-2"}
+
+::::: {.task-expanded data-id="task-focus-2"}
+
+::: {.task-frame-label}
+**🔤 Orthographic balance**
+
+Extend master’s textbook orthography analysis to reading behavior [@P097; @P098].
+:::
+
+![](task-plots/task2-self-en.svg){width="94%"}
+
+:::::
+
+::: {.clean-takeaway}
+💡 Script composition and contiguous same-script sequences improve SELF prediction; the additional gains from entropy and expectation divergence remain unestablished. The contrast with SPT motivates evaluating orthographic predictors separately for different behavioral outcomes (v0.20).
+:::
+
+::: {.notes}
+P2 log RMSE 0.451118. Test nonlinear ratio controls and LM surprisal next; document readability is unvalidated.
+:::
+
+## VI · Research task 3: SPR project {.scope-slide .task-entry auto-animate=true auto-animate-id="task-3"}
+
+::::: {.task-overview}
+::: {.task-focus-card .inactive}
+**🧠 Surprisal**
+
+Test Japanese cognitive validity following English behavioral evidence [@P023].
+:::
+::: {.task-focus-card .inactive}
+**🔤 Orthographic balance**
+
+Extend master’s textbook orthography analysis to reading behavior [@P097; @P098].
+:::
+::: {.task-focus-card .selected .dual data-id="task-focus-3"}
+**🔗 Zero anaphora**
+
+Operationalize implicit arguments motivated by learner judgments and NLP [@P086; @P010; @S02].
+
+**👥 Learner behavior**
+
+Collect learner behavior to estimate interactions with reader characteristics [@P113; @P114].
+:::
+:::::
+
+::: {.clean-takeaway}
+💡 Plan learner SPR to extend native-reader evidence; operationalize zero anaphora after establishing reliable extraction.
+:::
+
+## VI · Research task 3: SPR project {#spr-project .scope-slide .task-detail auto-animate=true auto-animate-id="task-3"}
+
+::::: {.task-expanded data-id="task-focus-3"}
+
+::: {.task-frame-label .dual}
+**🔗 Zero anaphora**
+
+Operationalize implicit arguments motivated by learner judgments and NLP [@P086; @P010; @S02].
+
+**👥 Learner behavior**
+
+Collect learner behavior to estimate interactions with reader characteristics [@P113; @P114].
+:::
+
+::: {.scope-example}
+Self-paced reading
+:::
+
+::: {.spr-sequence}
+[明日は]{.spr-unit} [大学で]{.spr-unit .fragment .fade-in fragment-index="0"} [研究発表を]{.spr-unit .fragment .fade-in fragment-index="1"} [行う。]{.spr-unit .fragment .fade-in fragment-index="2"}
+:::
+
+::: {.clean-grid}
+::: {.clean-card}
+👥 L1 · proficiency · kanji knowledge
+:::
+::: {.clean-card}
+⏱️ Reading time per bunsetsu
+:::
+:::
+
+:::::
+
+::: {.clean-takeaway}
+💡 Collect bunsetsu reading times to test interactions between text predictors and L1, proficiency and kanji knowledge. This proposed experiment examines whether native-reader findings generalize to learners.
+:::
+
+::: {.notes}
+The illustration depicts the proposed experimental procedure. Consider comprehension questions. Lexical familiarity remains a candidate reader-sensitive predictor. Recruitment, experiment implementation and data collection are not verified.
+:::
+
+## VII · Conclusion and limitations {.scope-slide}
+
+::: {.conclusion-grid}
+::: {.conclusion-side}
+**Findings**
+
+- Mean bunsetsu surprisal is promising for sentence and paragraph reading times
+- Script ratios and runs improve behavioral prediction
+- Incremental H benefits appear mainly for SPT occurrence
+:::
+::: {.conclusion-side}
+**Open questions**
+
+- Generalization to document difficulty and comprehension
+- Operationalizing E and zero anaphora; stronger baselines
+- Validation with learners across L1 and proficiency
+:::
+:::
+
+::: {.clean-takeaway}
+💡 Operationalize Japanese-specific predictors and validate them against target readers’ behavior to develop L1-sensitive readability models.
+:::
+
+## References {.scrollable}
+
+::: {#refs}
+:::

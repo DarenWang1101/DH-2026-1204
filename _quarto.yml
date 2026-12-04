@@ -1,0 +1,8 @@
+project:
+  type: default
+  title: Reference Atlas
+  output-dir: _output
+  preview:
+    navigate: false
+  render: [index.qmd, index-ja.qmd, slides.qmd, slides-ja.qmd]
+  resources: [references.json, references.bib, classification-audit.csv, unresolved-review.csv, task-plots/**]

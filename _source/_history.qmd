@@ -1,0 +1,15 @@
+::: {.atlas-figure-controls}
+
+```{ojs}
+//| echo: false
+viewof historyBy = Inputs.radio(["Research direction","Target language"],{label:locale==="ja"?"縦軸":"Y axis",value:"Research direction",format:v=>locale==="ja"?(v==="Research direction"?"研究方向":"対象言語"):v})
+```
+
+```{ojs}
+//| echo: false
+viewof timeBin = Inputs.radio([1,5,10],{label:locale==="ja"?"期間（年）":"Years per interval",value:5})
+```
+
+:::
+
+@@FIG_HISTORY@@

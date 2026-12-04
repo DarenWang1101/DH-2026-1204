@@ -1,0 +1,59 @@
+::: {.atlas-figure-controls}
+
+```{ojs}
+//| echo: false
+//| output: false
+viewof palette = {
+ const root=document.createElement("span");
+ const read=()=>{try{return window.atlasPalette || (localStorage.getItem("atlas-palette")==="Color"?"Color":"Monochrome")}catch{return "Monochrome"}};
+ root.value=read(); root.hidden=true;
+ const sync=()=>{const next=read();if(root.value!==next){root.value=next;root.dispatchEvent(new Event("input",{bubbles:true}))}};
+ window.addEventListener("atlas-palette-change",sync); invalidation.then(()=>window.removeEventListener("atlas-palette-change",sync));
+ return root;
+}
+```
+
+```{ojs}
+//| echo: false
+viewof start = Inputs.select([1920,1990,2000,2010,2015,2020], {label:locale==="ja"?"開始年":"From year",value:1920})
+```
+
+```{ojs}
+//| echo: false
+viewof languageFilter = Inputs.checkbox(atlas.langs,{label:locale==="ja"?"対象言語":"Target language",value:atlas.langs,format:v=>atlas.T(v,locale)})
+```
+
+```{ojs}
+//| echo: false
+viewof selected = {
+ const root=document.createElement("div");const button=document.createElement("button");const label=document.createElement("span");root.value=[];
+ root.setSelection=ids=>{root.value=ids;label.textContent=locale==="ja"?`  ${ids.length}件選択`:`  ${ids.length} selected`;root.dispatchEvent(new Event("input",{bubbles:true}));};
+ button.textContent=locale==="ja"?"選択解除":"Clear selection";button.onclick=()=>root.setSelection([]);root.append(button,label);return root;
+}
+```
+
+:::
+
+```{ojs}
+//| echo: false
+//| output: false
+selectionControl = viewof selected
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+setSelection = ids => selectionControl.setSelection(ids)
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+filtered = data.filter(r=>+r.year>=start&&+r.year<=2026&&languageFilter.includes(r.plot_language||r.language_group))
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+opt = ({palette,start,locale,selected,set:setSelection,mode:"Absolute"})
+```

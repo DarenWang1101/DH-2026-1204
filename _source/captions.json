@@ -1,0 +1,30 @@
+{
+  "article": {
+    "en": {
+      "history": "Chronological distribution of the 123-record Reference Atlas corpus, grouped by research direction and encoded by target language. Selected milestones: Heilman et al., Sung et al., Schwendinger et al., and Liu [@P089; @P107; @P010; @P027]. Gatherplot design adapted from @Park2024Gatherplot.",
+      "features": "Reported candidate and reduced feature-set sizes in the selected English–Chinese and Japanese studies [@P029; @P027]. Counts are study-specific, not a comprehensive inventory.",
+      "radial": "Core and peripheral studies relevant to Japanese ARA. Representative sources for surprisal, orthographic transfer, zero-pronoun resolution and lexical properties [@P061; @P096; @P097; @P098; @P026; @S02; @P053]. Researcher-coded relevance; not a quality or impact measure.",
+      "evidence": "Reader population and difficulty evidence in the Reference Atlas corpus. Representative studies of subjective difficulty and eye-movement-based validation [@P113; @P114; @P020; @P021]. Layout adapted from @Park2024Gatherplot."
+    },
+    "ja": {
+      "history": "Reference Atlas収録123件の研究方向・年代・対象言語別分布。代表的研究 [@P089; @P107; @P010; @P027]。Gatherplotの表示設計は @Park2024Gatherplot に基づく。",
+      "features": "英中比較研究と日本語研究における候補特徴量数および縮約集合の比較 [@P029; @P027]。選定した研究の報告値を比較する。",
+      "radial": "日本語ARAの中核・周辺研究。サプライザル、表記転移、ゼロ照応、語彙特性の代表的研究 [@P061; @P096; @P097; @P098; @P026; @S02; @P053]。中心からの距離は研究テーマとの関連性を表す。",
+      "evidence": "収録文献における読者区分と難易度指標。主観的難易度評価・視線による検証の代表的研究 [@P113; @P114; @P020; @P021]。表示設計は @Park2024Gatherplot に基づく。"
+    }
+  },
+  "slides": {
+    "ja": {
+      "history": "💡 収録した英中の文献では特徴量の列挙・選択が比較的早く確認できる。日本語でも候補の体系的な検討を進め、認知的妥当性のある特徴量の選択につなげる [@P089; @P107; @P010; @P027]。",
+      "features": "💡 選定した研究の候補特徴量数には差がある。数の多さだけでなく、日本語固有の表記・談話現象を計算可能な特徴量として定義し、その寄与を検証することが重要となる [@P029; @P027]。",
+      "radial": "💡 サプライザルと読解行動、文字体系の転移、主語省略に関する知見は、新しい候補特徴量を導く。中核研究と周辺研究を結びつけ、抽出方法と読解負荷との対応を検証する [@P023; @P097; @P086; @S02]。",
+      "evidence": "💡 母語話者の視線は特徴量の認知的妥当性を検討する基準となる。母語・習熟度による効果の差を検証するためには、対象となる学習者自身の読解行動も必要となる [@P113; @P114; @P021]。"
+    },
+    "en": {
+      "history": "💡 Feature enumeration and selection appear relatively early in the collected English and Chinese literature. Systematically investigating Japanese candidate predictors is a step toward selecting cognitively valid features [@P089; @P107; @P010; @P027].",
+      "features": "💡 Candidate inventories differ across the selected studies. Beyond feature counts, the challenge is to operationalize Japanese-specific orthographic and discourse phenomena and test their incremental contribution [@P029; @P027].",
+      "radial": "💡 Evidence on surprisal, script transfer and omitted subjects motivates candidate predictors. Connecting core ARA with peripheral research clarifies what must be extracted computationally and validated behaviorally [@P023; @P097; @P086; @S02].",
+      "evidence": "💡 Native-reader gaze supplies a cognitive baseline for candidate predictors. Testing whether effects vary with L1 and proficiency requires behavioral evidence from the intended learner populations themselves [@P113; @P114; @P021]."
+    }
+  }
+}

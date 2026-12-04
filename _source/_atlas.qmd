@@ -1,0 +1,125 @@
+```{ojs}
+//| echo: false
+//| output: false
+data = FileAttachment("references.json").json()
+```
+
+```{ojs}
+//| echo: false
+//| output: false
+atlas = {
+
+/* The MIT License (MIT)
+Copyright (c) 2015 Deok Gun Park
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+Source: https://github.com/intuinno/gatherplot/blob/master/app/scripts/directives/gatherplot.js
+Blob: 2a724b53da1f46896afb5c2f7875d9e4d30a7ed1
+Original pure packing and centering functions retained below; standalone SVG adapter is new. */
+var getNumOfElementInLongAndShortEdgeUsingAspectRatioKeeping = function(longEdge, shortEdge, number) {
+    var numElementInShortEdge = 0, numElementInLongEdge, sizeNode, lengthCandidate;
+    do {
+        numElementInShortEdge++;
+        sizeNode = shortEdge / numElementInShortEdge;
+        lengthCandidate = sizeNode * number / numElementInShortEdge;
+    } while (lengthCandidate > longEdge);
+    numElementInLongEdge = Math.ceil(number / numElementInShortEdge);
+    return {numElementInShortEdge: numElementInShortEdge,numElementInLongEdge: numElementInLongEdge};
+};
+var calculateOffsetForCenterPosition = function(nodeLengthInLongEdge, nodeLengthInShortEdge, numElementInLongEdge, numElementInShortEdge) {
+    var offsetInShortEdgeForCenterPosition;
+    var offsetInLongEdgeForCenterPosition;
+    offsetInShortEdgeForCenterPosition = numElementInShortEdge * nodeLengthInShortEdge / 2;
+    offsetInLongEdgeForCenterPosition = numElementInLongEdge * nodeLengthInLongEdge / 2;
+    return {offsetInShortEdge: offsetInShortEdgeForCenterPosition,offsetInLongEdge: offsetInLongEdgeForCenterPosition};
+};
+function pack(n,w,h,size){if(!n)return [];let horizontal=w>=h,long=horizontal?w:h,short=horizontal?h:w;let k=getNumOfElementInLongAndShortEdgeUsingAspectRatioKeeping(long,short,n);let step=Math.min(size,long/k.numElementInLongEdge,short/k.numElementInShortEdge);let o=calculateOffsetForCenterPosition(step,step,k.numElementInLongEdge,k.numElementInShortEdge);return Array.from({length:n},(_,i)=>{let a=Math.floor(i/k.numElementInShortEdge)*step-o.offsetInLongEdge+step/2,b=i%k.numElementInShortEdge*step-o.offsetInShortEdge+step/2;return {x:horizontal?a:b,y:horizontal?b:a,step}})}
+const ns='http://www.w3.org/2000/svg';
+const langs=['English','Chinese','Japanese','Multilingual / other','Target not established'];
+const bands=['Core','Bridge','Edge','Context'];
+const themes=['Models & features','Lexical knowledge','Syntax & discourse','Readers & transfer','Processing & validation','Data & tools'];
+const stages=['Formula / corpus','Feature enumeration','Feature selection','Neural / hybrid','Reader-specific ARA','Human judgments / evaluation','Behavioral integration','Behavioral validation','Reading behavior / resources','Bilingual / transfer','Learner lexical modeling / support','Supporting / review'];
+const colors=['#426d9c','#ab6740','#47857a','#8b719c','#888'];
+const tr={'English':'英語','Chinese':'中国語','Japanese':'日本語','Multilingual / other':'多言語・その他','Unknown language':'言語未確認','Target not established':'対象言語未確定','Reader not specified':'読者情報なし','Evidence not specified':'根拠情報なし','Core':'中核','Bridge':'近接','Edge':'周辺','Context':'背景','Models & features':'モデル・特徴量','Lexical knowledge':'語彙知識','Syntax & discourse':'統語・談話','Readers & transfer':'読者・言語間転移','Processing & validation':'認知処理・検証','Data & tools':'データ・ツール','Formula / corpus':'公式・コーパス','Feature enumeration':'特徴量列挙','Feature selection':'特徴量選択','Neural / hybrid':'ニューラル・融合','Reader-specific ARA':'読者別ARA','Behavioral integration':'行動データ統合','Behavioral validation':'行動指標による検証','Human judgments / evaluation':'主観評価','Reading behavior / resources':'読解行動・資源','Learner lexical modeling / support':'学習者語彙モデル','Bilingual / transfer':'バイリンガル・転移','Supporting / review':'関連研究・レビュー','Unknown':'不明','Multiple':'複数'};
+Object.assign(tr,{'L1':'母語話者','L2':'第二言語学習者','Behavioral':'行動指標','Externally assigned':'外部付与','Self-rated':'自己評価','Human judgment':'人による評価','External corpus labels; auxiliary eye movements':'外部ラベル・補助視線','Adults with intellectual disabilities':'知的障害のある成人','Before 2000':'2000年以前','L1 + L2':'母語・第二言語','Other':'その他','Mixed / auxiliary gaze':'複合・補助視線'});
+function T(s,loc){return loc==='ja'?(tr[s]||s):s}
+function node(tag,attrs={},str){let e=document.createElementNS(ns,tag);for(let [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(str!=null)e.textContent=str;return e}
+function add(p,tag,attrs={},str){let e=node(tag,attrs,str);p.append(e);return e}
+function svg(w,h,label){return node('svg',{viewBox:`0 0 ${w} ${h}`,width:w,role:'group','aria-label':label,class:'atlas-plot'})}
+function text(p,x,y,s,extra={}){return add(p,'text',{x,y,'font-size':11,fill:'#333',...extra},s)}
+function hue(r,p){return p==='Color'?colors[Math.max(0,langs.indexOf(r.plot_language||r.language_group))]:['#242424','#777777','#b0b0b0','#555555','#dddddd'][Math.max(0,langs.indexOf(r.plot_language||r.language_group))]}
+function highlight(id,on){for(let e of document.querySelectorAll('[data-atlas-id]'))if(e.dataset.atlasId===id)e.classList.toggle('atlas-hover',on)}
+function openDetail(r,loc){let d=document.createElement('dialog');d.className='atlas-dialog';let close=document.createElement('button');close.textContent=loc==='ja'?'閉じる':'Close';close.onclick=()=>d.close();d.append(close);for(let [tag,s] of [['h3',r.title],['p',`${r.authors} · ${r.year} · ${r.publication_id}`],['p',`${T(r.language_group,loc)} · ${T(r.relevance_band,loc)} · ${T(r.theme,loc)}`],['p',(r.candidate_labels||[]).join(' / ')],['p',r.audit_status],['p',r.audit_summary],['p',r.relevance_basis]]){let e=document.createElement(tag);e.textContent=s;d.append(e)}let cite=document.createElement('p');let k=document.createElement('code');k.textContent='@'+r.publication_id;cite.append(loc==='ja'?'引用キー：':'Quarto citation key: ',k);d.append(cite);for(let [label,url] of [['Publication',r.source_url],['Audit source',r.audit_url]])if(/^https?:\/\//.test(url||'')){let a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener';d.append(a,document.createElement('br'))}document.body.append(d);d.addEventListener('close',()=>d.remove());d.showModal()}
+function mark(g,r,x,y,w,h,opt,shape='square'){let a=add(g,'g',{'data-atlas-id':r.publication_id,tabindex:0,role:'button','aria-label':r.title,opacity:opt.selected.length&&!opt.selected.includes(r.publication_id) ? 0.22 : 1,class:'atlas-mark'});let color=hue(r,opt.palette);let attrs={fill:color,stroke:opt.palette==='Color'?color:'#444','stroke-width':0.65};if(shape==='circle')add(a,'circle',{cx:x,cy:y,r:w/2,...attrs});else add(a,'rect',{x:x-w/2,y:y-h/2,width:w,height:h,rx:0.4,...attrs});add(a,'title',{},`${r.year} · ${r.authors} — ${r.title}\n${r.audit_status}`);a.onmouseenter=()=>highlight(r.publication_id,true);a.onmouseleave=()=>highlight(r.publication_id,false);a.onclick=e=>{if(e.shiftKey||e.metaKey||e.ctrlKey){e.preventDefault();e.stopPropagation();opt.set(opt.selected.includes(r.publication_id)?opt.selected.filter(x=>x!==r.publication_id):[...opt.selected,r.publication_id])}else openDetail(r,opt.locale)};a.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();a.onclick(e)}};a.dataset.x=x;a.dataset.y=y;return a}
+function brush(s,opt){let start=null,rect=null;function xy(e){let p=s.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(s.getScreenCTM().inverse())}s.addEventListener('pointerdown',e=>{if(!e.shiftKey||e.target.closest('[data-atlas-id]'))return;start=xy(e);rect=add(s,'rect',{x:start.x,y:start.y,width:0,height:0,fill:'#aaa','fill-opacity':.2,stroke:'#777','pointer-events':'none'});s.setPointerCapture(e.pointerId);e.preventDefault()});s.addEventListener('pointermove',e=>{if(!start)return;let p=xy(e);for(let [k,v] of Object.entries({x:Math.min(p.x,start.x),y:Math.min(p.y,start.y),width:Math.abs(p.x-start.x),height:Math.abs(p.y-start.y)}))rect.setAttribute(k,v)});s.addEventListener('pointerup',e=>{if(!start)return;let p=xy(e),ids=[...s.querySelectorAll('[data-atlas-id]')].filter(a=>+a.dataset.x>=Math.min(p.x,start.x)&&+a.dataset.x<=Math.max(p.x,start.x)&&+a.dataset.y>=Math.min(p.y,start.y)&&+a.dataset.y<=Math.max(p.y,start.y)).map(a=>a.dataset.atlasId);rect.remove();start=null;opt.set([...new Set([...opt.selected,...ids])])});s.addEventListener('pointercancel',()=>{rect?.remove();start=null});return s}
+function legend(opt){const root=document.createElement("div");root.className="atlas-band-legend";langs.forEach(l=>{let a=document.createElement("span"),b=document.createElement("span");b.style.cssText=`display:inline-block;width:10px;height:10px;border:1px solid #555;background:${hue({language_group:l},opt.palette)};margin-right:4px`;a.append(b,T(l,opt.locale));root.append(a)});return root}
+function count(s,n,loc){let root=document.createElement('div');root.className='atlas-figure';root.append(s);root.setAttribute('aria-label',loc==='ja'?`${n}件`:`${n} publications`);return root}
+function val(r,k){let v=r[k]||'Unknown';return typeof v==='string'&&v.includes(';')?'Multiple':v==='unknown'?'Unknown':v}
+function matrix(rs,opt,xk,yk){let xs=[...new Set(rs.map(r=>val(r,xk)))],ys=[...new Set(rs.map(r=>val(r,yk)))];let order=(a,b,k)=>{let o=k==='language_group'?langs:k==='relevance_band'?bands:k==='theme'?themes:k==='stage'?stages:null;return o?o.indexOf(a)-o.indexOf(b):a.localeCompare(b)};xs.sort((a,b)=>order(a,b,xk));ys.sort((a,b)=>order(a,b,yk));if(!xs.length||!ys.length)return count(svg(850,40,'No records'),0,opt.locale);let L=185,cw=Math.max(95,Math.min(165,660/xs.length)),rh=58,W=L+xs.length*cw+6,H=55+ys.length*rh,s=svg(W,H,'Gatherplot matrix'),cells=[];xs.forEach((x,i)=>{let t=text(s,L+(i+.5)*cw,13,'',{'text-anchor':'middle','font-size':10});let words=T(x,opt.locale).split(' '),lines=[''];for(let w of words){if((lines.at(-1)+' '+w).length>20&&lines.at(-1))lines.push(w);else lines[lines.length-1]+=(lines.at(-1)?' ':'')+w}lines.forEach((l,j)=>add(t,'tspan',{x:L+(i+.5)*cw,dy:j?12:0},l))});ys.forEach((y,j)=>{text(s,3,47+(j+.5)*rh+3,T(y,opt.locale),{'font-size':10});xs.forEach((x,i)=>{let a=rs.filter(r=>val(r,xk)===x&&val(r,yk)===y),cx=L+(i+.5)*cw,cy=47+(j+.5)*rh;add(s,'rect',{x:cx-cw/2+1,y:cy-rh/2+1,width:cw-2,height:rh-2,fill:a.length?'#f3f3f3':'#fff',stroke:'#e5e5e5'});if(a.length)cells.push({a,cx,cy})})});let sz=Math.min(13,...cells.map(c=>pack(c.a.length,cw-8,rh-8,13)[0].step));for(let {a,cx,cy} of cells){if(opt.mode==='Normalized'){let n=a.length,k=getNumOfElementInLongAndShortEdgeUsingAspectRatioKeeping(cw-8,rh-8,n),dx=(cw-8)/k.numElementInLongEdge,dy=(rh-8)/k.numElementInShortEdge;a.forEach((r,i)=>mark(s,r,cx-(cw-8)/2+(Math.floor(i/k.numElementInShortEdge)+.5)*dx,cy-(rh-8)/2+(i%k.numElementInShortEdge+.5)*dy,dx*.88,dy*.88,opt))}else pack(a.length,cw-8,rh-8,sz).forEach((p,i)=>mark(s,a[i],cx+p.x,cy+p.y,p.step*.8,p.step*.8,opt))}return count(brush(s,opt),rs.length,opt.locale)}
+function radial(rs,opt,sectorKey,projection){let sectors=sectorKey==='theme'?themes:langs,W=1000,H=projection==='Year elevation'?690:790,cx=500,cy=projection==='Year elevation'?460:388,tilt=projection==='Year elevation' ? 0.53 : 1,R=[0,175,235,285,335],s=svg(W,H,'Core–periphery literature map'),pt=(r,a,z=0)=>[cx+r*Math.cos(a),cy+r*Math.sin(a)*tilt-z];let fills=['#f5f5f5','#e8e8e8','#f3f3f3','#e2e2e2'];for(let i=3;i>=0;i--)add(s,'ellipse',{cx,cy,rx:R[i+1],ry:R[i+1]*tilt,fill:fills[i],stroke:'#222','stroke-width':.7});let span=2*Math.PI/sectors.length;sectors.forEach((v,k)=>{let a=-Math.PI/2+k*span;let [x,y]=pt(R[4],a);add(s,'line',{x1:cx,y1:cy,x2:x,y2:y,stroke:'#222','stroke-dasharray':'3 4'});let [lx,ly]=pt(R[4]+18,a+span/2);let anchor='middle';text(s,lx,ly,T(v,opt.locale),{'text-anchor':anchor,'font-size':11,'font-weight':600})});if(projection==='Year elevation'){add(s,'line',{x1:cx,y1:cy,x2:cx,y2:cy-168,stroke:'#777','stroke-dasharray':'5 4'});for(let yr of [1923,1980,2026])text(s,cx+5,cy-(yr-1923)/103*160,yr,{'font-size':9})}let placements=[];for(let b=0;b<bands.length;b++)for(let k=0;k<sectors.length;k++){let a=rs.filter(r=>r.relevance_band===bands[b]&&(sectorKey==='language_group'?(r.plot_language||r.language_group):r[sectorKey])===sectors[k]).sort((a,b)=>+a.year-+b.year||a.publication_id.localeCompare(b.publication_id)),n=a.length;if(!n)continue;let inner=R[b]+(b===0?24:12),outer=R[b+1]-11,amin=-Math.PI/2+k*span+.065,amax=amin+span-.13;let slots=[];for(let rr=inner;rr<=outer;rr+=14){let c=Math.max(1,Math.floor((amax-amin)*rr/14));for(let j=0;j<c;j++)slots.push([rr,amin+(j+.5)*(amax-amin)/c])}if(slots.length<n){slots=[];let nr=Math.ceil(Math.sqrt(n)),nc=Math.ceil(n/nr);for(let i=0;i<nr;i++)for(let j=0;j<nc;j++)slots.push([inner+(i+.5)*(outer-inner)/nr,amin+(j+.5)*(amax-amin)/nc])}let used=slots.length;for(let i=0;i<n;i++){let [r,ang]=slots[Math.floor((i+.5)*used/n)],z=projection==='Year elevation'?(+a[i].year-1923)/103*160:0,[x,y]=pt(r,ang,z),[gx,gy]=pt(r,ang);placements.push({record:a[i],x,y,gx,gy,z,w:projection==='Year elevation'?6:7})}}for(let p of placements)if(p.z&&opt.selected.includes(p.record.publication_id))add(s,'line',{x1:p.gx,y1:p.gy,x2:p.x,y2:p.y,stroke:'#222','stroke-dasharray':'2 3'});placements.sort((a,b)=>a.gy-b.gy).forEach(p=>mark(s,p.record,p.x,p.y,p.w,p.w,opt,'circle'));let root=count(brush(s,opt),placements.length,opt.locale);let leg=document.createElement('div');leg.className='atlas-band-legend';bands.forEach((b,i)=>{let e=document.createElement('span');e.textContent=`${i+1}. ${T(b,opt.locale)} (${rs.filter(r=>r.relevance_band===b).length})`;e.style.borderBottom=`5px solid ${fills[i]}`;leg.append(e)});root.prepend(leg);root.prepend(legend(opt));return root}
+function bibliography(rs,loc){let d=document.createElement('details');d.className='atlas-bibliography';let s=document.createElement('summary');s.textContent=loc==='ja'?`文献一覧とデータ（${rs.length}件）`:`Bibliography and data (${rs.length})`;d.append(s);let p=document.createElement('p');for(let [name,url] of [['BibTeX','references.bib'],['CSV audit','classification-audit.csv'],['JSON','references.json']]){let a=document.createElement('a');a.href=url;a.download='';a.textContent=name;p.append(a,'  ·  ')}d.append(p);let input=document.createElement('input');input.placeholder=loc==='ja'?'著者・題名・分類を検索':'Search author, title, classification';input.type='search';d.append(input);let list=document.createElement('ol');d.append(list);function show(){let q=input.value.toLowerCase();list.replaceChildren();for(let r of rs.filter(r=>[r.title,r.authors,r.year,r.audit_status,r.theme,r.language_group,r.publication_id,r.relevance_band].join(' ').toLowerCase().includes(q))){let li=document.createElement('li'),a=document.createElement('a');a.textContent=`${r.authors} (${r.year}). ${r.title}`;const link=r.source_url||r.audit_url;if(/^https?:\/\//.test(link||'')){a.href=link;a.target='_blank';a.rel='noopener'}let meta=document.createElement('small');meta.textContent=`${r.publication_id} · ${T(r.relevance_band,loc)} · ${r.audit_status}`;let b=document.createElement('button');b.textContent=loc==='ja'?'要約・分類':'Summary / coding';b.onclick=()=>openDetail(r,loc);li.append(a,document.createElement('br'),meta,' ',b);list.append(li)}}input.oninput=show;show();return d}
+
+
+function periodBins(start,step){
+  let a=[]; if(start<2000){a.push({lo:start,hi:1999,label:`${start}–1999`});start=2000;}
+  for(let y=start;y<=2026;y+=step){let hi=Math.min(y+step-1,2026);a.push({lo:y,hi,label:hi===y?String(y):`${y}–${String(hi).slice(2)}`});}return a;
+}
+function gatherShared(rs,opt,xs,ys,xkey,ykey,label){
+ const L=opt.locale==='ja'?185:230, top=18, bottom=48, gap=8, unit=10;
+ const groups=xs.map(x=>ys.map(y=>rs.filter(r=>xkey(r)===x&&ykey(r)===y).sort((a,b)=>langs.indexOf(a.plot_language||a.language_group)-langs.indexOf(b.plot_language||b.language_group)||+a.year-+b.year||a.publication_id.localeCompare(b.publication_id))));
+ // Data-dependent axis intervals, following the Figure 5 segmented-axis design.
+ // All marks share one size. Retain empty categories to make missing evidence visible.
+ const cols=xs.map((x,i)=>Math.max(3,Math.ceil(Math.sqrt(Math.max(0,...groups[i].map(g=>g.length))*2))));
+ const rows=ys.map((y,j)=>Math.max(2,...cols.map((c,i)=>Math.ceil(groups[i][j].length/c))));
+ const widths=cols.map(c=>Math.max(70,c*unit+8)), heights=rows.map(r=>Math.max(29,r*unit+8));
+ const prefix=(a,i)=>a.slice(0,i).reduce((s,v)=>s+v+gap,0);
+ const W=L+prefix(widths,widths.length)+8,H=top+prefix(heights,heights.length)+bottom;
+ const s=svg(W,H,label), baseline=H-bottom+1;
+ add(s,'path',{d:`M${L-4} ${top}V${baseline}H${W-8}`,stroke:'#444',fill:'none'});
+ xs.forEach((x,i)=>{let xx=L+prefix(widths,i),w=widths[i];add(s,'path',{d:`M${xx} ${baseline+5}v6h${w}v-6`,fill:'none',stroke:'#777'});text(s,xx+w/2,baseline+25,T(x,opt.locale),{'text-anchor':'middle','font-size':10});});
+ ys.forEach((y,j)=>{let yy=top+prefix(heights,j),h=heights[j];add(s,'path',{d:`M${L-9} ${yy}h-6v${h}h6`,fill:'none',stroke:'#222'});text(s,L-21,yy+h/2+3,T(y,opt.locale),{'text-anchor':'end','font-size':10});
+ xs.forEach((x,i)=>{let xx=L+prefix(widths,i),w=widths[i],g=groups[i][j];if(!g.length)return;
+ let ncol=cols[i],nr=Math.ceil(g.length/ncol),base=yy+(h+nr*unit)/2-unit/2;
+ // Gather marks by language within the same cell; no separate repeated language axes.
+ g.forEach((r,k)=>mark(s,r,xx+4+unit/2+(k%ncol)*unit,base-Math.floor(k/ncol)*unit,unit*.76,unit*.76,opt));
+ });});
+ let root=count(brush(s,opt),rs.length,opt.locale);root.classList.add('atlas-scroll');root.prepend(legend(opt));s.style.minWidth=`${Math.min(W,820)}px`;return root;
+}
+function history(rs,opt,by,step){
+ let periods=periodBins(opt.start,+step), lookup=r=>periods.find(p=>+r.year>=p.lo&&+r.year<=p.hi)?.label;
+ let ys=by==='Target language'?langs:stages;
+ return gatherShared(rs,opt,periods.map(p=>p.label),ys,lookup,r=>by==='Target language'?(r.plot_language||r.language_group):r.stage,'Historical Gatherplot');
+}
+const sharedFeatures = [{"code": "to_EntiM_C", "en": "Total entity mentions", "ja": "固有表現等の言及数", "source": "Section 6.5"}, {"code": "ra_VeSuT_C", "en": "Ratio of verbs to subordinating conjunctions", "ja": "動詞数と従属接続詞数の比", "source": "Section 6.5"}, {"code": "MTLDTTR_S", "en": "Measure of textual lexical diversity (MTLD)", "ja": "語彙多様性（MTLD）", "source": "Section 6.5"}, {"code": "SquaAvV_S", "en": "Adverb variation (SquaAvV_S)", "ja": "副詞の多様性（SquaAvV_S）", "source": "Section 6.5"}];
+function featurePlot(opt){
+ // Count units; four verified common predictors are identified, remaining units anonymous.
+ const vals=[['English',255,10,'Liu et al. (2025)'],['Chinese',221,10,'Liu et al. (2025)'],['Japanese',86,35,'Jingyi Liu (2024)']];
+ const s=svg(830,320,'Candidate and reduced feature sets: gathered count units'),L=175,top=20,h=79,step=7.3,cols=[9,30],widths=[cols[0]*step+20,cols[1]*step+20],xs=[L,L+widths[0]+40],by=top+3*h+8;
+ const labels=opt.locale==='ja'?['縮約集合','その他の候補']:['Reduced set','Other candidates'];
+ add(s,'path',{d:`M${L-5} ${top}V${by}H${xs[1]+widths[1]}`,fill:'none',stroke:'#555'});
+ xs.forEach((x,j)=>{add(s,'path',{d:`M${x} ${by+5}v6h${widths[j]}v-6`,fill:'none',stroke:'#222'});text(s,x+widths[j]/2,by+26,labels[j],{'text-anchor':'middle','font-size':11})});
+ vals.forEach(([l,n,k,source],i)=>{let y=top+i*h;add(s,'path',{d:`M${L-9} ${y}h-6v${h-8}h6`,fill:'none',stroke:'#222'});text(s,L-22,y+25,T(l,opt.locale),{'text-anchor':'end','font-size':13,'font-weight':600});text(s,L-22,y+41,source,{'text-anchor':'end','font-size':9,fill:'#666'});
+ [k,n-k].forEach((v,j)=>{let nr=Math.ceil(v/cols[j]),yy=y+(h-nr*step)/2;for(let q=0;q<v;q++){
+ const known = j===0 && l!=="Japanese" ? sharedFeatures[q] : null;
+ const group = labels[j];
+ const unknown = opt.locale==='ja' ? '個別特徴量名は未確認' : 'Individual feature name not verified';
+ const info = known ? `${known[opt.locale==='ja'?'ja':'en']} (${known.code})\n${T(l,opt.locale)} · ${group}\n${source} · ${known.source}` : `${T(l,opt.locale)} · ${group} · ${q+1}/${v}\n${unknown}\n${source}`;
+ const rect = add(s,'rect',{x:xs[j]+10+(q%cols[j])*step,y:yy+Math.floor(q/cols[j])*step,width:step-1.4,height:step-1.4,fill:j===0?hue({language_group:l},opt.palette):'#c9c9c9',stroke:'#777','stroke-width':.25,'aria-label':info,'data-feature-code':known?known.code:''});
+ add(rect,'title',{},info);
+ rect.style.cursor='help';
+ }});
+ text(s,xs[1]+widths[1]+20,y+35,`${n} → ${k}`,{'font-size':17,'font-weight':600});});
+ return s;
+}
+function evidence(rs,opt){
+ const readers=['L1','L2','L1 + L2','Other','Reader not specified'];
+ const ev=['Externally assigned','Self-rated','Human judgment','Behavioral','Mixed / auxiliary gaze','Evidence not specified'];
+ let rkey=r=>r.plot_reader;
+ let ekey=r=>r.plot_evidence;
+ return gatherShared(rs,opt,readers,ev,rkey,ekey,'Reader populations and difficulty evidence');
+}
+return {history,matrix,radial,featurePlot,evidence,bibliography,langs,bands,themes,stages,T};
+
+}
+```

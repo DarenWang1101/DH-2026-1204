@@ -1,0 +1,10 @@
+::: {.atlas-figure-controls}
+
+```{ojs}
+//| echo: false
+viewof validationScope = Inputs.radio(["All related studies","Direct ARA (core)"],{label:locale==="ja"?"対象範囲":"Scope",value:"All related studies",format:v=>locale==="ja"?(v==="All related studies"?"全関連研究":"中核ARA研究"):v})
+```
+
+:::
+
+@@FIG_EVIDENCE@@
