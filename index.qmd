@@ -29,15 +29,15 @@ format:
 
 Readability research begins with a deceptively simple question: *How difficult is this text?* Automatic readability assessment (ARA) translates this question into a computational problem by estimating difficulty from measurable linguistic properties. Its educational value lies in helping readers, teachers and material developers select texts suited to particular reading needs. In Japanese language education, however, a text-level score is only a starting point. The intended readers may differ in proficiency, vocabulary knowledge and previous experience with the Japanese writing system [@P001; @P112; @P113].
 
-The second question is therefore *How difficult is this text for language learners?* A sentence that is accessible to an experienced reader may contain unfamiliar words, grammatical constructions or script combinations for a learner. Learner-oriented assessment extends the text-centered question by considering the population for which difficulty is estimated. This does not necessarily require an individualized model: a model trained on graded learner materials may already be useful for a specified audience. The distinction is whether the target reader population is made explicit.
+The second question is therefore *How difficult is this text for language learners?* A sentence that is accessible to an experienced reader may contain unfamiliar words, grammatical constructions or script combinations for a learner. Learner-oriented assessment extends the text-centered question by considering the population for which difficulty is estimated. A model trained on graded learner materials can estimate readability for a specified audience. Individualized prediction is a further option.
 
-The third question concerns the learner's linguistic background: *How difficult is this text for learners with different linguistic backgrounds?* Japanese is particularly suitable for examining this problem because it combines kanji, hiragana and katakana. Prior experience with Chinese characters may contribute to word recognition, but language background, character knowledge and Japanese proficiency cannot simply be treated as interchangeable variables. Research comparing American and Chinese learners of Japanese provides a starting point for examining orthographic transfer [@P097]. The proposed distinction between kanji-background and non-kanji-background learners is an empirical grouping to investigate, rather than a fixed ranking of readers.
+The third question concerns the learner's linguistic background: *How difficult is this text for learners with different linguistic backgrounds?* Japanese is particularly suitable for examining this problem because it combines kanji, hiragana and katakana. Prior experience with Chinese characters may contribute to word recognition. Language background, character knowledge and Japanese proficiency represent distinct explanatory variables. Research comparing American and Chinese learners of Japanese provides a starting point for examining orthographic transfer [@P097]. The proposed distinction between kanji-background and non-kanji-background learners is an empirical grouping for testing differences in reading behavior.
 
-Consider the sentence “明日は大学で研究発表を行う。” The string is identical for a native Japanese reader and for learners with different linguistic backgrounds, yet the recognition of words such as 研究 and 発表, the interpretation of grammatical relations and the integration of meaning may impose different processing demands. This example motivates the move from text-level readability to a reader–text relationship. It does not establish which group reads the sentence faster; that requires behavioral evidence.
+Consider the sentence “明日は大学で研究発表を行う。” The string is identical for a native Japanese reader and for learners with different linguistic backgrounds, yet the recognition of words such as 研究 and 発表, the interpretation of grammatical relations and the integration of meaning may impose different processing demands. The example motivates a reader–text model of readability. Behavioral measurements can establish how processing demands differ across groups.
 
 ## Research objective and conceptual framework
 
-The objective of this dissertation is to develop **cognitively grounded, L1-sensitive Japanese readability modeling**. More specifically, the proposed research examines whether computationally extractable linguistic properties explain reading difficulty, whether their effects vary with readers' language background, and whether those effects are supported by observable reading behavior. The goal is to extend language-specific readability assessment, not to discard the useful baseline provided by traditional indices.
+The objective of this dissertation is to develop **cognitively grounded, L1-sensitive Japanese readability modeling**. More specifically, the proposed research examines whether computationally extractable linguistic properties explain reading difficulty, whether their effects vary with readers' language background, and whether those effects are supported by observable reading behavior. Traditional indices provide a baseline for extending language-specific readability assessment.
 
 The research can be situated in four progressively more specific questions:
 
@@ -48,13 +48,13 @@ The research can be situated in four progressively more specific questions:
 | L1-sensitive ARA | How difficult is this text for learners with different linguistic backgrounds? |
 | Cognitively grounded L1-sensitive ARA | Why does the same text impose different processing demands on different readers, and how can we predict them? |
 
-The first three questions refine the target of prediction, while the fourth adds an empirical requirement: predictions should be examined in relation to human processing. Studies of learner features and auxiliary eye movements illustrate components of this broader direction [@P112; @P113; @P114]. The four questions organize the dissertation through progressively more specific research objectives.
+The first three questions refine the target of prediction, while the fourth adds an empirical requirement: predictions should be examined in relation to human processing. Studies of learner features and eye-tracking data as auxiliary supervision illustrate components of this broader direction [@P112; @P113; @P114]. The four questions organize the dissertation through progressively more specific research objectives.
 
 <svg class="research-space staircase-space" viewBox="0 0 1100 600" role="img" aria-label="Conceptual research space" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#222" stroke-width="2"><path d="M190 460H1040l-12 -7m12 7l-12 7 M190 460V50l-7 12m7 -12l7 12 M190 460L65 535l15 -1m-15 1l9 -12"/></g><path d="M190 460H300V365H480V270H660V175H840V80H1020" fill="none" stroke="#222" stroke-width="2.5" stroke-dasharray="7 6"/><g><rect x="291" y="356" width="18" height="18" fill="#fff" stroke="#222" stroke-width="2"/><text x="318" y="348" font-size="23" font-weight="500" fill="#222">Traditional ARA</text></g><g><rect x="471" y="261" width="18" height="18" fill="#fff" stroke="#222" stroke-width="2"/><text x="498" y="253" font-size="23" font-weight="500" fill="#222">L2-oriented ARA</text></g><g><rect x="651" y="166" width="18" height="18" fill="#fff" stroke="#222" stroke-width="2"/><text x="678" y="158" font-size="23" font-weight="500" fill="#222">L1-sensitive ARA</text></g><g><rect x="831" y="71" width="18" height="18" fill="#222" stroke="#222" stroke-width="2"/><text x="858" y="63" font-size="23" font-weight="700" fill="#222">Research objective</text></g><g fill="#222" font-size="24" font-weight="600"><text x="1025" y="494" text-anchor="end">Reader specificity</text><text x="1025" y="520" text-anchor="end" font-size="19" font-weight="400">For whom?</text><text transform="translate(125 250) rotate(-90)" text-anchor="middle">Cognitive grounding</text><text transform="translate(98 250) rotate(-90)" text-anchor="middle" font-size="19" font-weight="400">Validated against what?</text><text x="65" y="565">Feature space</text><text x="65" y="589" font-size="19" font-weight="400">What can be measured?</text></g></svg>
 
 ### Three dimensions of research positioning
 
-The conceptual research space above connects the progression of questions with three independent dimensions of analysis. **Feature space** asks what can be measured: surface characteristics, lexical knowledge, syntactic structure, discourse relations and psycholinguistically motivated predictors. The issue is not merely increasing the number of features, but making each feature reproducibly extractable and evaluating its contribution. **Reader specificity** asks for whom the score is estimated, distinguishing native readers, learners, proficiency and L1-related knowledge. **Cognitive grounding** asks what evidence supports the interpretation of a score, including assigned difficulty levels, subjective judgments, comprehension and online reading behavior. A study may advance one dimension without addressing the others; the staircase depicts the dissertation's intended direction, not quantitative coordinates assigned to papers.
+The conceptual research space above connects the progression of questions with three independent dimensions of analysis. **Feature space** concerns measurable linguistic properties: surface characteristics, lexical knowledge, syntactic structure, discourse relations and psycholinguistically motivated predictors. Feature development requires reproducible extraction procedures and empirical evaluation of predictive contributions. **Reader specificity** concerns the target population, with distinctions between native readers and learners and among levels of proficiency and L1-related knowledge. **Cognitive grounding** concerns the evidence supporting the interpretation of a score, including assigned difficulty levels, subjective judgments, comprehension and online reading behavior. Each dimension can develop independently. The staircase illustrates the dissertation’s conceptual direction.
 
 ## Literature review
 
@@ -109,8 +109,8 @@ const themes=['Models & features','Lexical knowledge','Syntax & discourse','Read
 const stages=['Formula / corpus','Feature enumeration','Feature selection','Neural / hybrid','Reader-specific ARA','Human judgments / evaluation','Behavioral integration','Behavioral validation','Reading behavior / resources','Bilingual / transfer','Learner lexical modeling / support','Supporting / review'];
 const colors=['#426d9c','#ab6740','#47857a','#8b719c','#888'];
 const tr={'English':'英語','Chinese':'中国語','Japanese':'日本語','Multilingual / other':'多言語・その他','Unknown language':'言語未確認','Target not established':'対象言語未確定','Reader not specified':'読者情報なし','Evidence not specified':'根拠情報なし','Core':'中核','Bridge':'近接','Edge':'周辺','Context':'背景','Models & features':'モデル・特徴量','Lexical knowledge':'語彙知識','Syntax & discourse':'統語・談話','Readers & transfer':'読者・言語間転移','Processing & validation':'認知処理・検証','Data & tools':'データ・ツール','Formula / corpus':'公式・コーパス','Feature enumeration':'特徴量列挙','Feature selection':'特徴量選択','Neural / hybrid':'ニューラル・融合','Reader-specific ARA':'読者別ARA','Behavioral integration':'行動データ統合','Behavioral validation':'行動指標による検証','Human judgments / evaluation':'主観評価','Reading behavior / resources':'読解行動・資源','Learner lexical modeling / support':'学習者語彙モデル','Bilingual / transfer':'バイリンガル・転移','Supporting / review':'関連研究・レビュー','Unknown':'不明','Multiple':'複数'};
-Object.assign(tr,{'L1':'母語話者','L2':'第二言語学習者','Behavioral':'行動指標','Externally assigned':'外部付与','Self-rated':'自己評価','Human judgment':'人による評価','External corpus labels; auxiliary eye movements':'外部ラベル・補助視線','Adults with intellectual disabilities':'知的障害のある成人','Before 2000':'2000年以前','L1 + L2':'母語・第二言語','Other':'その他','Mixed / auxiliary gaze':'複合・補助視線'});
-function T(s,loc){return loc==='ja'?(tr[s]||s):s}
+Object.assign(tr,{'L1':'母語話者','L2':'第二言語学習者','Behavioral':'行動指標','Externally assigned':'外部付与','Self-rated':'自己評価','Human judgment':'人による評価','External corpus labels; auxiliary eye movements':'外部ラベル・視線計測による補助学習','Adults with intellectual disabilities':'知的障害のある成人','Before 2000':'2000年以前','L1 + L2':'母語・第二言語','Other':'その他','Mixed / auxiliary gaze':'複合・視線計測による補助学習'});
+function T(s,loc){return loc==='ja'?(tr[s]||s):({'External corpus labels; auxiliary eye movements':'External corpus labels; eye-tracking data as auxiliary supervision','Mixed / auxiliary gaze':'Mixed / eye-tracking supervision'}[s]||s)}
 function node(tag,attrs={},str){let e=document.createElementNS(ns,tag);for(let [k,v] of Object.entries(attrs))e.setAttribute(k,String(v));if(str!=null)e.textContent=str;return e}
 function add(p,tag,attrs={},str){let e=node(tag,attrs,str);p.append(e);return e}
 function svg(w,h,label){return node('svg',{viewBox:`0 0 ${w} ${h}`,width:w,role:'group','aria-label':label,class:'atlas-plot'})}
@@ -259,7 +259,7 @@ opt = ({palette,start,locale,selected,set:setSelection,mode:"Absolute"})
 
 ### Systematic feature selection is documented later in the Japanese collection
 
-English feature enumeration is represented by 2007; Chinese feature selection by 2015 and Japanese stepwise selection by 2024. This supports a hypothesis of asynchronous development, not first-publication dates or a universal lag [@P089; @P107; @P027].
+English feature enumeration is represented by 2007; Chinese feature selection by 2015 and Japanese stepwise selection by 2024. The publication dates in this collection suggest differences in the timing of methodological development across languages [@P089; @P107; @P027].
 
 ::: {.atlas-figure-controls}
 
@@ -286,13 +286,13 @@ Chronological distribution of the 123-record Reference Atlas corpus, grouped by 
 
 :::
 
-As shown in @fig-history, the segmented axes share one research-direction index and one time index. Each mark is a paper; shade or color represents target language. Intervals are ordered but their widths are not elapsed time.
+As shown in @fig-history, the segmented axes share one research-direction index and one time index. Each mark is a paper; shade or color represents target language. The axis orders time intervals by category; its segments have categorical widths.
 
-The historical plot is best read by following a research-direction row across time and comparing language shades within each interval. The relevant contrast is between expanding the set of measurable predictors, reducing that set, and validating predictions against readers. These activities can develop concurrently. The presence of Japanese stepwise selection [@P027] is an important counterexample to any claim that Japanese ARA has never conducted systematic feature selection. The gap to investigate is the scope and explanatory adequacy of the candidate inventory.
+The historical plot is best read by following a research-direction row across time and comparing language shades within each interval. The relevant contrast is between expanding the set of measurable predictors, reducing that set, and validating predictions against readers. These activities can develop concurrently. Japanese stepwise feature selection is documented in @P027. The gap to investigate is the scope and explanatory adequacy of the candidate inventory.
 
 ### Japanese ARA still needs broader operationalizable feature inventories
 
-The selected English/Chinese study evaluates 255/221 features and a common ten-feature set; the Japanese study selects 35 of 86. Broader Japanese feature operationalization is worth investigating before concluding that a small feature set is optimal. Cross-study counts do not establish national maturity [@P029; @P027].
+The selected English/Chinese study evaluates 255/221 features and a common ten-feature set; the Japanese study selects 35 of 86. The reported inventories motivate investigating a broader range of computationally extractable Japanese predictors [@P029; @P027].
 
 ::: {#fig-features .atlas-figure-block}
 
@@ -305,13 +305,13 @@ Reported candidate and reduced feature-set sizes in the selected English–Chine
 
 :::
 
-As shown in @fig-features, the same two categories (reduced set and other candidates) are shared by all languages. Each square represents one reported feature; only source-verified identities are named. [@P029; @P027].
+As shown in @fig-features, the same two categories (reduced set and other candidates) are shared by all languages. Each square represents one reported feature; feature names are shown where verified in the source [@P029; @P027].
 
-In @P029, English and Chinese sentence-level inventories were extracted using different language-specific toolkits; the common set was identified by significance across datasets. In @P027, Japanese textbook difficulty was modeled with 86 candidates and a stepwise subset of 35, with reported accuracy of 0.880. These are different tasks, units and selection criteria. The comparison motivates an investigation of feature coverage; it is not evidence that a particular numerical target is necessary. Hovering the count marks reveals known feature names where the source identifies them. Other marks remain anonymous until the exact inventories can be transcribed. Four named shared predictors are currently documented from Section 6.5 of @P029.
+In @P029, English and Chinese sentence-level inventories were extracted using different language-specific toolkits; the common set was identified by significance across datasets. In @P027, Japanese textbook difficulty was modeled with 86 candidates and a stepwise subset of 35, with reported accuracy of 0.880. The studies differ in prediction task, unit and selection criterion. Their reported inventories motivate investigating feature coverage in Japanese. Move the cursor over a count mark to inspect the feature name when available. Four shared predictors are identified by name from Section 6.5 of @P029; the remaining marks represent reported counts.
 
 ### Surprisal, orthography and zero anaphora warrant investigation as Japanese ARA predictors
 
-Reading research offers candidate mechanisms: contextual predictability (surprisal), orthographic experience and implicit reference resolution. The Japanese ARA question is how to extract and validate these predictors, including whether effects vary with L1. Peripheral relevance does not prove that existing ARA has neglected a feature [@P061; @P097; @S02].
+Research on reading identifies several candidate mechanisms: contextual predictability (surprisal), orthographic experience and implicit reference resolution. The Japanese ARA question is how to extract and validate these predictors, including whether effects vary with L1 [@P061; @P097; @S02].
 
 ::: {.atlas-figure-controls}
 
@@ -356,11 +356,11 @@ Core and peripheral studies relevant to Japanese ARA. Representative sources for
 
 As shown in @fig-radial, adjacent literature motivates surprisal, L1 orthography and zero-pronoun resolution as candidates for Japanese ARA. Their operationalization and validation remain research questions. The filter presents curated examples, and distance encodes thematic relevance.
 
-The radial view separates direct assessment work from adjacent linguistic research. Surprisal operationalizes contextual predictability, orthographic measures describe script distributions and alternatives, and zero-anaphora measures could describe the burden of recovering omitted arguments. These are candidate mechanisms, not established causal effects. For each proposed feature, define its linguistic unit, extraction procedure, aggregation rule and evaluation target; then test its incremental predictive contribution above length and frequency baselines. Lexical familiarity offers a further route to modeling reader-specific knowledge [@P053].
+The radial view separates direct assessment work from adjacent linguistic research. Surprisal operationalizes contextual predictability, orthographic measures describe script distributions and alternatives, and zero-anaphora measures could describe the burden of recovering omitted arguments. Their relationships with reading behavior require empirical evaluation. For each proposed feature, define its linguistic unit, extraction procedure, aggregation rule and evaluation target; then test its incremental predictive contribution above length and frequency baselines. Lexical familiarity offers a further route to modeling reader-specific knowledge [@P053].
 
 ### Behavioral validation must distinguish L1 and L2 readers
 
-Native gaze can substitute for learner gaze in the reported 2018 experiment, but equivalent cognitive effects across L1 groups do not follow. Test predictor effects against L1 and L2 reading behavior separately and evaluate cross-reader generalization. Records without documented evidence remain explicitly categorized [@P114].
+In the experiment by @P114, native-speaker eye-tracking data served as auxiliary supervision for readability prediction. Substituting native-speaker data for learner eye-tracking data produced no significant reduction in performance in the tested models. The proposed research evaluates predictor effects in native and learner reading separately and tests generalization across reader groups [@P114].
 
 ::: {.atlas-figure-controls}
 
@@ -382,39 +382,39 @@ Reader population and difficulty evidence in the Reference Atlas corpus. Represe
 
 :::
 
-As shown in @fig-evidence, one shared reader-population axis and one difficulty-evidence axis; language is encoded by shade/color. Switch scope to isolate core ARA studies. Behavioral evidence includes reading research, not only direct ARA validation. Unknown is missing coding, not absence.
+As shown in @fig-evidence, the plot uses a shared reader-population axis and a shared difficulty-evidence axis. Color or shade encodes the target language. Switch scope to isolate core ARA studies. The behavioral category includes related reading studies and direct ARA validation. The unspecified category denotes unavailable classification evidence.
 
-Behavioral grounding requires specifying the measurement: eye-movement durations and self-paced reading times index aspects of online processing; comprehension measures provide complementary evidence about successful understanding. Neither measure by itself exhausts readability. Native Japanese resources can establish whether predictors relate to processing in L1 reading, but learner data are necessary to evaluate L1-background interactions. The native/learner gaze experiment of @P114 motivates transfer tests, and @P021 motivates explicit comparison of L1 and L2 processing effort. An appropriate analysis should control for length, proficiency and repeated observations of texts and readers, then evaluate generalization on held-out data.
+Behavioral grounding requires specifying the measurement: eye-movement durations and self-paced reading times index aspects of online processing; comprehension measures provide complementary evidence about successful understanding. Native Japanese resources support analysis of L1 processing; learner data support estimation of L1-background interactions. The native/learner gaze experiment of @P114 motivates transfer tests, and @P021 motivates explicit comparison of L1 and L2 processing effort. An appropriate analysis should control for length, proficiency and repeated observations of texts and readers, then evaluate generalization on held-out data.
 
 ### Why these four research targets?
 
-**Surprisal：** In English adult reading, surprisal was particularly useful relative to the evaluated traditional, NLP, commercial and LLM readability scores [@P023]. This motivates testing Japanese linguistic units and aggregation methods.
+**Surprisal:** In English adult reading, surprisal was particularly useful relative to the evaluated traditional, NLP, commercial and LLM readability scores [@P023]. This motivates testing Japanese linguistic units and aggregation methods.
 
-**Orthographic balance：** My master’s thesis quantified orthographic variation in Japanese textbooks intended for learners with kanji-based and non-kanji-based backgrounds. The dissertation extends that corpus analysis to reading behavior; L1 orthography is relevant to Japanese word recognition [@P097; @P098].
+**Orthographic balance:** My master’s thesis quantified orthographic variation in Japanese textbooks intended for learners with kanji-based and non-kanji-based backgrounds. The dissertation extends that corpus analysis to reading behavior; L1 orthography is relevant to Japanese word recognition [@P097; @P098].
 
-**Zero anaphora：** Tanaka and Lee’s questionnaire of 28 learners identified subject omission among the properties of difficult sentences [@P086]. English feature selection [@P010] and Japanese zero-pronoun resolution [@S02] motivate testing the operationalizability of implicit arguments, antecedent distance and ambiguity. The exact English feature name and absence from Japanese ARA are not established.
+**Zero anaphora:** Tanaka and Lee’s questionnaire of 28 Japanese learners identified subject omission among the linguistic characteristics of sentences judged difficult [@P086]. Incorporating subject omission into automatic readability assessment requires reliable detection of omitted arguments. Japanese zero-pronoun resolution [@S02] offers a computational starting point for identifying referents and deriving candidate measures such as antecedent distance and ambiguity. Their predictive contributions can be evaluated against learner reading behavior.
 
-**Learner behavior：** Native reading data alone cannot identify interactions with learner L1, proficiency and kanji knowledge. Collect learner SPR and comprehension measures to validate predictions for the intended readers [@P113; @P114; @P023].
+**Learner behavior:** Learner SPR and comprehension measures are needed to estimate interactions with L1, proficiency and kanji knowledge and validate predictions for the intended readers [@P113; @P114; @P023].
 
 ## Research gaps and dissertation program
 
-The literature review motivates three connected research tasks: expanding the operationalizable feature space, accounting for reader characteristics, and validating the resulting predictions against behavioral evidence. The dissertation is structured around these tasks rather than treating each study as a separate project.
+The literature review motivates three connected research tasks: expanding the operationalizable feature space, accounting for reader characteristics, and validating the resulting predictions against behavioral evidence. The dissertation integrates the three tasks into a common modeling framework.
 
 ### 1. Surprisal and reading behavior
 
-**Gap: cognitive validity.** Existing text-level difficulty scores and psycholinguistically motivated predictors need to be compared against the same behavioral outcome. The proposed investigation uses native Japanese eye-tracking and, where alignment permits, self-paced reading data to evaluate whether surprisal explains processing effort beyond conventional indices. Models should distinguish linguistic units, control for length and frequency, and evaluate held-out texts or readers. This provides a native-reading baseline and does not by itself establish learner-specific effects [@P061; @P021; @P114].
+**Gap: cognitive validity.** Research task 1 compares conventional readability scores and psycholinguistic predictors against common behavioral outcomes. The proposed investigation uses native Japanese eye-tracking and, where alignment permits, self-paced reading data to evaluate whether surprisal explains processing effort beyond conventional indices. Models should distinguish linguistic units, control for length and frequency, and evaluate held-out texts or readers. The analysis establishes a native-reading baseline for subsequent learner-specific validation [@P061; @P021; @P114].
 
 ### 2. Orthographic balance
 
-**Gap: feature operationalization.** Global character-type ratios obscure how script choices vary across lexical items, parts of speech and bunsetsu. The proposed study operationalizes orthographic balance at these linguistic levels and evaluates whether such measures explain additional variation in reading behavior. It also asks whether their effects depend on prior character knowledge, thereby connecting feature development with reader specificity. Zero anaphora and other discourse phenomena remain further candidate features to investigate [@P097; @S02].
+**Gap: feature operationalization.** Global character-type ratios obscure how script choices vary across lexical items, parts of speech and bunsetsu. The proposed study operationalizes orthographic balance at these linguistic levels and evaluates whether such measures explain additional variation in reading behavior. The study will test whether prior character knowledge moderates these effects. This comparison connects feature development with reader-specific assessment. Zero anaphora and other discourse phenomena remain further candidate features to investigate [@P097; @S02].
 
 ### 3. Lexical familiarity and learner data
 
-**Gap: reader specificity.** Word frequency describes usage in a corpus, whereas familiarity may better reflect a particular population's lexical knowledge. The proposed study compares learner familiarity and frequency in Japanese teaching materials and learner production, while examining proficiency and L1-related differences. Reception-oriented materials and production data address distinct questions and should not be treated as equivalent measures of online comprehension [@P053; @P112; @P113].
+**Gap: reader specificity.** Word frequency describes usage in a corpus, whereas familiarity may better reflect a particular population's lexical knowledge. The proposed study compares learner familiarity and frequency in Japanese teaching materials and learner production, while examining proficiency and L1-related differences. Reception-oriented materials and production data describe distinct aspects of language use. Online comprehension will be evaluated separately [@P053; @P112; @P113].
 
 ### 4. Integration into an L1-sensitive model
 
-The previous components supply complementary predictors, reader variables and evaluation methods. A final model should examine interactions between text features and reader characteristics, rather than merely assigning a fixed score to each L1 group. Cognitive validation requires suitable behavioral data from the relevant reader populations; native-only evidence cannot establish cross-L1 validity. The intended outcome is a model that explains and predicts reader-dependent Japanese readability, with uncertainty and generalization assessed explicitly [@P097; @P114; @P021].
+The previous components supply complementary predictors, reader variables and evaluation methods. The integrated model will estimate interactions between text features and reader characteristics. Behavioral data from the target populations will support cross-L1 validation. The model aims to explain and predict reader-dependent Japanese readability; evaluation will quantify uncertainty and generalization [@P097; @P114; @P021].
 
 | Research task | Dissertation component | Intended contribution |
 |---|---|---|
@@ -435,9 +435,9 @@ The previous components supply complementary predictors, reader variables and ev
 
 ![Experiment A: approximate correlations for five selected predictors from the published first-pass-time panel, rounded visually to one decimal; confidence intervals omitted. Source: ([Wang and Hodoscek 2026](#ref-WangHodoscek2026)), p. 3906, Fig. 1.](task-plots/task1-fpt-en.svg){#fig-task1-fpt}
 
-**Key findings.** Mean bunsetsu surprisal corresponds more closely to sentence and paragraph reading times than token-normalized surprisal in the reported analyses. The Shibasaki formula also shows a meaningful association. At document level, the usefulness of bunsetsu normalization weakens; mean token length and sentence surprisal show more visible grade-related differences. Adult reading times do not simply follow the textbook grade labels.
+**Key findings.** Mean bunsetsu surprisal corresponds more closely to sentence and paragraph reading times than token-normalized surprisal in the reported analyses. The Shibasaki formula also shows a meaningful association. At document level, the usefulness of bunsetsu normalization weakens; mean token length and sentence surprisal show more visible grade-related differences. Adult reading times and textbook grade labels capture different aspects of difficulty.
 
-**Connection to the dissertation.** The findings motivate comparing aggregation methods, controlling for length and frequency, and fitting reader/text mixed-effects models. The reported correlations are not causal estimates or evidence of generalization to learners.
+**Connection to the dissertation.** The next analysis will compare aggregation methods, control for length and frequency, and fit mixed-effects models for readers and texts. Separate learner data will be required to evaluate generalization; causal interpretation would require an appropriate experimental design.
 
 [Wang and Hodoscek (2026): published paper PDF](https://www.anlp.jp/proceedings/annual_meeting/2026/pdf_dir/Q8-9.pdf).
 
@@ -447,17 +447,17 @@ The previous components supply complementary predictors, reader variables and ev
 
 **Question.** Can Japanese orthographic difficulty be represented by global script ratios alone? The project explores spelling alternatives and contextual predictability as a starting point for lexical-, POS- and bunsetsu-conditioned orthographic features.
 
-**Computational approach.** For a causal LM token $t_j$, surprisal is $s(t_j)=-\log_2 P(t_j\mid t_{<j})$. Alternative spellings may change token segmentation. Consequently, comparison should consider summed surprisal over aligned linguistic units and bunsetsu means, rather than token means alone. Orthographic balance is a separate proposed predictor based on conditional script distributions.
+**Computational approach.** For a causal LM token $t_j$, surprisal is $s(t_j)=-\log_2 P(t_j\mid t_{<j})$. Alternative spellings may change the token sequence produced by the language model’s tokenizer. This LM tokenization is distinct from morphological segmentation, which identifies linguistic units using a morphological analyzer. Consequently, the comparison considers summed surprisal over aligned linguistic units and bunsetsu means alongside token means. Orthographic balance is a separate proposed predictor based on conditional script distributions.
 
-![Kanji proportions of alternative bunsetsu spellings, calculated directly from illustrative character counts; not language-model output.](task-plots/task2-orthography-en.svg){#fig-task2-orthography}
+![Kanji proportions of alternative bunsetsu spellings, calculated directly from illustrative character counts.](task-plots/task2-orthography-en.svg){#fig-task2-orthography}
 
-The alternatives express the same lexical items but differ in script composition. Model tokenization may also differ, so script proportion and contextual predictability should be treated separately.
+The alternatives express the same lexical items but differ in script composition. The LM tokenizer may also produce different token sequences, so script proportion and contextual predictability should be treated separately.
 
 ![Theoretical relationship between conditional probability and surprisal.](task-plots/task2-surprisal-en.svg){#fig-task2-surprisal}
 
 **Current output and next step.** Kanji-Kana-Surp is an exploratory implementation. The plots illustrate character-count calculations and the mathematical relationship between probability and surprisal. The next step is to score alternative spellings in matched contexts, control for POS, frequency and length, and test whether the resulting measures explain reading behavior differently according to L1 and kanji knowledge.
 
-Kanji-Kana-Surp explores spelling alternatives and surprisal; OrthoBalance separately tests the predictive contribution of script composition. Distinguish model tokens, lexical items/morphemes, bunsetsu and sentences. Tokenization is model-specific; boundaries in the diagram are illustrative. Computing H/E over a sentence is not the same as averaging bunsetsu-level H/E. Sentence/document-level validity remains to be tested.
+Kanji-Kana-Surp explores spelling alternatives and surprisal; OrthoBalance separately tests the predictive contribution of script composition. The analysis distinguishes model tokens, lexical items or morphemes, bunsetsu and sentences. LM tokenization depends on the model’s tokenizer. Morphological segmentation and bunsetsu boundaries are determined separately by linguistic analysis; the boundaries in the diagram are illustrative. Sentence-level $H$/$E$ and averages of bunsetsu-level $H$/$E$ represent different aggregation procedures. Sentence/document-level validity remains to be tested.
 
 ![Analytical units from token to sentence (conceptual).](task-plots/task2-units-en.svg){#fig-task2-units}
 
@@ -472,27 +472,27 @@ $$
 H_b=-\frac{\sum_s p_s\log p_s}{\log 3},\qquad E_b=D_{\mathrm{JS}}(p_b,q_{\mathrm{reference}}).
 $$
 
-H is a nonlinear summary of script ratios; E is Jensen–Shannon divergence from a reference distribution. Units containing none of these scripts are undefined. Compare global, POS-head and POS-config expectations. Neither H nor E is assumed to rank difficulty monotonically.
+$H$ is a nonlinear summary of script ratios; $E$ is Jensen–Shannon divergence from a reference distribution. For units containing none of the three target scripts, both measures are undefined. The pilot compares global, head-POS and POS-configuration reference distributions. The relationship of $H$ and $E$ with reading difficulty is an empirical question.
 
-![Conceptual H–E space: spelling alternatives of one bunsetsu and hypothetical reference distributions.](task-plots/task2-he-en.svg){#fig-task2-he width="88%"}
+![Conceptual $H$–$E$ space: spelling alternatives of one bunsetsu and hypothetical reference distributions.](task-plots/task2-he-en.svg){#fig-task2-he width="88%"}
 
-**Quadrant examples:** Use the standalone nominal bunsetsu 研究発表 with three illustrative spelling alternatives. けんきゅうはっぴょう (all hiragana) and 研究発表 (all kanji) both have H=0; 研究はっぴょう mixes two kanji and five hiragana (H≈0.545). The conceptual quadrants use hypothetical expectations; measured E requires a corpus-estimated reference distribution.
+**Quadrant examples:** Use the standalone nominal bunsetsu 研究発表 with three illustrative spelling alternatives. けんきゅうはっぴょう (all hiragana) and 研究発表 (all kanji) both have $H=0$; 研究はっぴょう mixes two kanji and five hiragana ($H\approx 0.545$). The conceptual quadrants use hypothetical expectations; measured $E$ requires a corpus-estimated reference distribution.
 
-**Predictor definitions and roles:** Structural predictors capture properties such as unit length, and lexical predictors capture properties such as usage frequency (illustrative examples; the pilot digest does not enumerate the exact P1 columns). Script ratios represent the proportions of kanji, hiragana and katakana. A script run is a maximal contiguous sequence of one script: 研究はっぴょう has two runs, two kanji followed by five hiragana. Run counts and lengths can retain sequence information lost in proportions. H is normalized entropy of the three ratios, ranging from zero for one script to one for equal proportions of all three. E is Jensen–Shannon divergence between observed proportions $p_b$ and reference distribution $q$. Global E uses the overall reference distribution; POS-head E conditions on the bunsetsu head POS; POS-config E conditions on the POS configuration. The external reference excludes the original stimulus sources.
+**Predictor definitions and roles:** Structural predictors capture properties such as unit length, and lexical predictors capture properties such as usage frequency (illustrative examples; the pilot digest does not enumerate the exact P1 columns). Script ratios represent the proportions of kanji, hiragana and katakana. A script run is a maximal contiguous sequence of one script: 研究はっぴょう has two runs, two kanji followed by five hiragana. Run counts and lengths can retain sequence information lost in proportions. $H$ is normalized entropy of the three ratios. Its value ranges from zero for one script to one for equal proportions of all three. $E$ is Jensen–Shannon divergence between observed proportions $p_b$ and reference distribution $q$. Global $E$ uses the overall reference distribution; POS-head $E$ conditions on the bunsetsu head POS; POS-config $E$ conditions on the POS configuration. The external reference excludes the original stimulus sources.
 
-**Ablation logic:** Compare P1 (structure + lexicon), P2 (P1 + script ratios + runs), P2 + H, and P2 + H + E using identical evaluation splits. Ratios describe composition, runs describe sequencing, H provides a nonlinear composition summary, and E describes expectation deviation. Because H is determined by ratios, a nonlinear ratio baseline is essential for testing its incremental utility.
+**Ablation logic:** Compare P1 (structure + lexicon), P2 (P1 + script ratios + runs), P2 + $H$, and P2 + $H$ + $E$ using identical evaluation splits. Within a bunsetsu, script ratios quantify composition and runs capture contiguous sequences of a single script. $H$ summarizes composition diversity nonlinearly, and $E$ quantifies divergence from a reference distribution. Because $H$ is determined by ratios, a nonlinear ratio baseline is essential for testing its incremental utility.
 
 **Method:** BCCWJ-EyeTrack: 24 participants, 20 experimental article conditions (11 original PN samples), 1,465 valid bunsetsu, 8,790 observations per major outcome. External PN reference: 1,461 samples, 472,030 bunsetsu, excluding the 11 stimulus sources. Outer five-fold CV groups by original sample. SPT occurrence predicts whether second-pass reading occurs; SELF predicts log self-paced reading time. Observation keys do not overlap. P1 contains structural and lexical predictors; P2 adds script ratios and runs.
 
 ![Held-out SPT log-loss reduction relative to P1. Source: OrthoBalance v0.20 progress digest (November 2026, unpublished).](task-plots/task2-spt-en.svg){#fig-task2-spt}
 
-Adding H to P2 reduces SPT loss from 0.585559 to 0.584206 (0.001353; improves 9 of 11 original samples). The exploratory 95% interval for the mean across original samples is [0.000749, 0.002612]. Global E adds very little (0.000138 from unrounded source values); POS-conditioned E does not improve prediction.
+The addition of $H$ to P2 reduces SPT loss from 0.585559 to 0.584206 (0.001353), with improvement in 9 of 11 original samples. The exploratory 95% interval for the mean across original samples is [0.000749, 0.002612]. Global $E$ adds very little (0.000138 from unrounded source values); POS-conditioned $E$ does not improve prediction.
 
 ![SELF log-RMSE reduction relative to P1. Source: same v0.20 digest.](task-plots/task2-self-en.svg){#fig-task2-self}
 
-For SELF, P2 improves on P1 (0.455753 to 0.451118), but adding H (0.451137) or H plus global E (0.451142) gives no extra benefit. The two outcome metrics are not directly comparable.
+For SELF, P2 improves on P1 (0.455753 to 0.451118). The addition of $H$ (0.451137) or $H$ plus global $E$ (0.451142) yields no further improvement. SPT log loss and SELF log-RMSE are evaluated separately.
 
-**Next tests:** Only 11 independent source groups are available, and intervals are exploratory and unadjusted for multiple comparisons. Test nonlinear ratio baselines and add LM surprisal before claiming incremental cognitive validity. E requires reformulation; document readability, comprehension and learner generalization are not yet validated.
+**Next tests:** Only 11 independent source groups are available, and intervals are exploratory and unadjusted for multiple comparisons. Test nonlinear ratio baselines and add LM surprisal before claiming incremental cognitive validity. $E$ requires reformulation; document readability, comprehension and learner generalization are not yet validated.
 
 ### Task 3: Reader specificity — self-paced reading (SPR)
 
@@ -502,9 +502,9 @@ The proposed experiment presents the same Japanese texts in bunsetsu-sized units
 
 ## Conclusion and limitations
 
-The program connects bunsetsu-level linguistic features with reader characteristics and behavioral validation. Task 1 supports bunsetsu-normalized surprisal (contextual information) for sentence and paragraph reading times. Task 2 separates script ratios (composition), script runs (contiguous sequences), H (composition diversity) and E (deviation from expectations). Ratios and runs improve SPT and SELF prediction; H adds a small gain for SPT occurrence. Future tests will compare nonlinear ratio and LM-surprisal baselines and reconsider E. Task 3 will collect reading times and comprehension evidence across L1, proficiency and kanji knowledge to test reader-dependent effects of surprisal, orthography and zero anaphora. Document-level generalization remains a research objective.
+The program connects bunsetsu-level linguistic features with reader characteristics and behavioral validation. Task 1 supports bunsetsu-normalized surprisal (contextual information) for sentence and paragraph reading times. Task 2 separates script ratios (composition), script runs (contiguous sequences), $H$ (composition diversity) and $E$ (deviation from expectations). Ratios and runs improve SPT and SELF prediction; $H$ adds a small gain for SPT occurrence. Future tests will compare nonlinear ratio and LM-surprisal baselines and reconsider $E$. Task 3 will collect reading times and comprehension evidence across L1, proficiency and kanji knowledge to test reader-dependent effects of surprisal, orthography and zero anaphora. Document-level generalization remains a research objective.
 
-The analysis focuses on 123 selected publications. Unresolved classifications remain documented in the audit.
+The literature analysis describes the selected collection of 123 publications. A broader systematic review would help assess the generalizability of the observed patterns.
 
 ```{ojs}
 //| echo: false

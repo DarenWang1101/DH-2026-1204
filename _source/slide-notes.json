@@ -1,14 +1,14 @@
 {
   "en": {
-    "history": "Systematic feature selection is documented earlier in English and Chinese in this collection, not necessarily in the field as a whole [@P089; @P107; @P010; @P027; @Park2024Gatherplot].",
-    "features": "Selected studies motivate expanding the Japanese candidate feature space; their counts are not directly comparable [@P029; @P027].",
-    "radial": "Surprisal, orthography, zero anaphora and lexical properties warrant further operationalization and validation [@P061; @P097; @S02; @P053].",
-    "evidence": "Native gaze may inform learner ARA, but cross-reader cognitive validity needs separate evaluation [@P113; @P114; @P021]."
+    "history": "The first view groups publications by research direction and chronological interval. Color or grayscale indicates the target language. [If useful, demonstrate a filter or hover over a record.] In the selected literature, feature enumeration and selection appear relatively early in English and Chinese, while Japanese stepwise selection is represented in 2024. This motivates a closer examination of Japanese candidate feature coverage. The chronological pattern concerns the selected collection.",
+    "features": "Each mark represents one reported candidate feature. The selected English-Chinese study reports 255 English features, 221 Chinese features and a common set of ten. The selected Japanese study uses 86 candidates and selects 35. [Hover over a named mark if useful.] These studies use different tasks and criteria. Their inventories motivate a systematic examination of Japanese-specific predictors. I next connect the candidate features with related research.\n\n[Point to the English, Chinese and Japanese collections.] The number of reported candidates depends on the task, feature definitions and selection procedure. Only verified shared feature identities are named; anonymous marks represent reported counts. The inventories therefore provide a starting point for investigating which Japanese predictors can be reproducibly extracted and evaluated.",
+    "radial": "The core-periphery view places direct readability assessment research closer to the center and related linguistic studies farther out. [Select a candidate-feature filter.] Research on surprisal, orthographic transfer and omitted arguments suggests computational predictors of reading difficulty. Each candidate requires a reproducible extraction procedure and behavioral evaluation. The next view examines the available evidence for such evaluation.",
+    "evidence": "The axes distinguish reader populations and difficulty evidence. Eye-tracking data can provide auxiliary supervision for readability prediction; González-Garduño and Søgaard show the usefulness of native-reader data in their experiment. Native-reader measurements provide a cognitive baseline. Learner measurements are needed to estimate differences related to L1 and proficiency. This motivates collecting behavior from the intended users of the model."
   },
   "ja": {
-    "history": "収録文献上では英語・中国語で体系的特徴量選択が比較的早く確認される [@P089; @P107; @P010; @P027; @Park2024Gatherplot]。",
-    "features": "報告値の比較から日本語の候補特徴量空間の拡充が課題となるが、研究間の数値は単純比較できない [@P029; @P027]。",
-    "radial": "サプライザル・表記・ゼロ照応・語彙特性の操作化と妥当性の検討が必要である [@P061; @P097; @S02; @P053]。",
-    "evidence": "母語話者の視線は学習者向けARAに活用できる可能性があるが、読者別の認知的妥当性の検証が必要である [@P113; @P114; @P021]。"
+    "history": "第一の図では、研究方向と年代の区間ごとに文献を配置しています。色または濃淡は対象言語です。［必要に応じてフィルターや文献情報を表示］収録した英語・中国語の文献では、特徴量の列挙や選択が比較的早く確認できます。日本語の体系的な選択研究も確認できますので、次は候補集合の範囲に着目します。ここでの年代は収録文献に基づくものです。",
+    "features": "この図の一点は、各研究が報告した候補特徴量一件に対応します。英中比較研究では英語255、中国語221、共通集合10、日本語の研究では86候補から35特徴量が選択されています。［確認済みの点にカーソルを合わせる］研究ごとに分析単位や選択基準が異なります。日本語固有の特徴量候補をどのように拡充するかを次に考えます。\n\n［英語・中国語・日本語の集合を順に指す］特徴量数は分析対象や特徴量の定義、選択方法に依存します。共有特徴量のうち確認できた名称は表示し、残りは報告された数に対応する点として扱っています。この比較を手掛かりに、日本語のどの言語現象を再現可能に特徴量化できるかを検討します。",
+    "radial": "中核・周辺研究の図では、ARAとの関連性に応じて文献を配置しています。［候補特徴量のフィルターを選択］サプライザル、文字体系の転移、主語の省略といった読解研究の知見は、新しい特徴量の候補になります。それぞれについて抽出方法を定義し、読み行動との関係を検証する必要があります。次は、その検証に用いられるデータを確認します。",
+    "evidence": "この図では読者区分と難易度指標を対応させています。González-GarduñoとSøgaardの研究では、母語話者の視線計測データを補助的な教師信号として予測に利用しています。母語話者データは認知的妥当性を検討する基準になります。母語や習熟度による特徴量の効果の差を推定するため、対象学習者の行動データも収集する必要があります。"
   }
 }

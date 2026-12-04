@@ -1,4 +1,4 @@
-# Reference Atlas v22
+# Reference Atlas v27
 
 ## Preview all four interconnected documents
 
@@ -47,3 +47,15 @@ Slide 9 maps the three research dimensions to the literature-review variables. B
 ## v25
 
 Refined wording, Japanese author-date punctuation, Task 1 title, OrthoBalance same-bunsetsu examples and H–E plot, predictor definitions, ablation explanation and research summary. Includes separate Japanese CSL. Run `bash preview.sh` to preview all documents.
+
+
+## v26 — language revision and speaker scripts
+
+Revised English/Japanese articles and slide wording based on mentor feedback. Each explicit slide has native Reveal.js `.notes`, with separate title-slide narration. Standalone scripts: `speaker-script-en.md` and `speaker-script-ja.md`. See `LANGUAGE-REVIEW.md` and `VALIDATION.md`.
+
+Run `python3 build.py` then `quarto render`, or use `bash preview.sh`. Open either presentation in a browser and press `S` for Speaker View; allow the popup. The public website uses ordinary hosted assets for the presentations (`embed-resources: false`). Speaker notes are included in the delivered HTML; they are not private if the site is public.
+
+For the existing GitHub Pages repository, inspect the diff, commit the revised files, push to main, and run `quarto publish gh-pages`. The package preserves the website configuration.
+
+## v27 — tokenizer terminology, notation, speaker scripts
+Distinguish LM tokenization from morphological analysis; typeset H and E as inline mathematics; give all introductory timeline layers the same dark gray, preserving cumulative reveals. Expand the bilingual speaker notes for all 29 explicit slides and title-slide notes, with synchronized standalone scripts. Website configuration remains unchanged.

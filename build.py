@@ -22,8 +22,6 @@ for name in ('index','index-ja','slides','slides-ja'):
         figure_class='.atlas-figure-block .takeaway-figure' if kind=='slides' else '.atlas-figure-block'
         # Same cross-reference div pattern as the original JoVI Gatherplot article.
         figure='::: {#fig-'+key+' '+figure_class+'}\n\n```{ojs}\n//| echo: false\n'+expression+'\n```\n\n'+caption+'\n\n:::'
-        if kind=='slides':
-            figure+='\n\n::: {.notes}\n'+json.loads((source/'slide-notes.json').read_text())[lang][key]+'\n:::'
         text=text.replace('@@FIG_'+key.upper()+'@@',figure)
     assert not re.search(r'@@[A-Z_]+@@',text), name
     path=root/(name+'.qmd')
